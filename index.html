@@ -1,0 +1,2192 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ambre Patouet · Portfolio 2026</title>
+<meta name="description" content="Book interactif d'Ambre Patouet, directrice artistique et graphiste à Paris. Disponible immédiatement. ambre1308@icloud.com">
+<meta name="theme-color" content="#000000">
+<!-- aperçu du lien (LinkedIn, mail, messagerie) : une fois en ligne, remplacer les chemins par l'adresse complète du site -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ambre Patouet · Directrice artistique & graphiste">
+<meta property="og:description" content="Portfolio 2026 : identités visuelles, campagnes, édition et social media. Disponible immédiatement, Paris.">
+<meta property="og:image" content="assets/book/md/p01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Crect x='-50' y='-50' width='100' height='100' rx='22' fill='%23000'/%3E%3Cpolygon fill='%239DB7C1' points='0.00,-38.00%208.82,-12.14%2036.14,-11.74%2014.27,4.64%2022.34,30.74%200.00,15.00%20-22.34,30.74%20-14.27,4.64%20-36.14,-11.74%20-8.82,-12.14'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="assets/book/fond-vert.jpg" fetchpriority="high">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --black:#000; --ink:#0B0B0B; --cream:#EEE9DD; --slate:#7F9BA6; --slateDeep:#5E7F8A;
+    --line:rgba(238,233,221,.14); --muted:rgba(238,233,221,.62);
+    --serif:'Cormorant Garamond','Garamond',Georgia,serif; --sans:'DM Sans','Helvetica Neue',Arial,sans-serif;
+    --gut:clamp(16px,2.2vw,36px);
+    --tex:url('assets/book/fond-vert.jpg');
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
+  html,body{overflow-x:clip}
+  body{background:var(--black);color:var(--cream);font-family:var(--sans);font-size:15px;line-height:1.6;overflow-x:clip}
+  ::selection{background:var(--cream);color:var(--black)}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  img{display:block;max-width:100%}
+  .meta{font-family:var(--sans);font-size:12px;letter-spacing:.02em;text-transform:uppercase;color:var(--slate)}
+  .serif{font-family:var(--serif)}
+  .tex-text{background:var(--tex) center/cover;-webkit-background-clip:text;background-clip:text;color:transparent;
+            animation:drift 26s ease-in-out infinite alternate}
+  @keyframes drift{from{background-position:0% 40%}to{background-position:100% 60%}}
+  .rv{opacity:0;transform:translateY(40px)}
+
+  /* ── Bandeau (identique aux pages du book) ───────────── */
+  /* 7 éléments, exactement le même écart entre chaque mot (du premier collé à gauche au dernier collé à droite) */
+  .bar{position:fixed;inset:0 0 auto;z-index:40;display:flex;justify-content:space-between;align-items:center;
+       padding:16px var(--gut);mix-blend-mode:difference}
+  .bar .meta{color:#9DB7C1}
+  /* fondu noir derrière le bandeau : le texte de la page ne se superpose plus aux liens en défilant */
+  .bar-fade{position:fixed;inset:0 0 auto;height:76px;z-index:39;pointer-events:none;background:linear-gradient(180deg,#000 0%,rgba(0,0,0,.85) 45%,rgba(0,0,0,0) 100%)}
+  .logo{display:block;width:28px;height:28px}
+  .book-btn{display:inline-flex;align-items:center;gap:8px;border:1px solid currentColor;border-radius:99px;padding:6px 13px;color:#9DB7C1;transition:background .3s,color .3s}
+  .book-btn:hover{background:#9DB7C1;color:#000}
+
+  /* ── Couverture ─────────────────────────────────────── */
+  .cover{position:relative;height:100svh;min-height:560px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+  .cover h1{--shift:0px;position:relative;z-index:1;filter:brightness(2.1) saturate(1.12);font-family:var(--serif);font-weight:400;font-size:18vw;line-height:.72;letter-spacing:-.01em;text-align:center;white-space:nowrap;margin-bottom:-.02em}
+  /* chaque lettre porte sa texture, alignée sur la même image pour que le mot reste continu */
+  .cover h1 .l{display:inline-block;color:transparent;-webkit-background-clip:text;background-clip:text;cursor:default;
+            background-image:var(--tex);background-size:140vw auto;background-repeat:repeat-x;
+            background-position:calc(var(--shift) - var(--ox,0px)) 50%;
+            will-change:transform}
+  .cover .glow{position:absolute;left:50%;bottom:-10vw;width:90vw;height:40vw;transform:translateX(-50%);pointer-events:none;
+            background:radial-gradient(ellipse at center,rgba(157,183,193,.16),transparent 65%)}
+  .cover-sub{position:absolute;left:var(--gut);right:var(--gut);top:42%;display:flex;justify-content:flex-end;align-items:flex-end;gap:24px}
+  .cover-sub p.serif{font-size:clamp(22px,2.6vw,40px);line-height:1.1;font-style:italic;max-width:14em}
+  .scroll-hint{display:flex;align-items:center;gap:10px}
+  .scroll-hint i{display:block;width:1px;height:42px;background:var(--slate);transform-origin:top;animation:hint 2.2s ease-in-out infinite}
+  @keyframes hint{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+  /* étoile du bandeau : tourne lentement, accélère au survol */
+  .aster{transform-origin:center}
+  .logo-link:hover .aster{animation:asterSpin 2.5s linear infinite}
+  @keyframes asterSpin{to{transform:rotate(360deg)}}
+
+  /* ── Sommaire ───────────────────────────────────────── */
+  .toc{min-height:100svh;padding:clamp(90px,11vh,140px) var(--gut) clamp(48px,7vh,100px)}
+  .toc-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(20px,3.5vh,40px)}
+  .toc-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(48px,min(6vw,9vh),110px);line-height:.85;filter:brightness(1.4)}
+  .cats{display:flex;flex-wrap:wrap;gap:8px}
+  .cat{border:1px solid var(--line);border-radius:99px;padding:8px 15px;font-size:12px;letter-spacing:.03em;text-transform:uppercase;color:var(--muted);transition:all .3s}
+  .cat sup{font-size:9px;margin-left:4px;opacity:.7}
+  .cat:hover{border-color:var(--cream);color:var(--cream)}
+  .cat[aria-pressed="true"]{background:var(--cream);border-color:var(--cream);color:#000}
+  .toc-cols{display:grid;grid-template-columns:70px minmax(0,1fr) minmax(0,.9fr) 92px 40px;gap:20px;padding:0 0 10px;border-bottom:1px solid var(--line)}
+  .toc-list{list-style:none}
+  .toc-row{display:grid;grid-template-columns:70px minmax(0,1fr) minmax(0,.9fr) 92px 40px;gap:20px;align-items:center;
+           padding:clamp(8px,1.3vh,16px) 0;border-bottom:1px solid var(--line);transition:opacity .4s,padding .4s}
+  .toc-list:hover .toc-row{opacity:.35}
+  .toc-list .toc-row:hover{opacity:1}
+  .toc-row .no{font-family:var(--serif);font-size:clamp(18px,1.6vw,26px);color:var(--slate)}
+  .toc-row .nm{font-family:var(--serif);font-size:clamp(26px,min(3.4vw,5.2vh),58px);line-height:.95;text-transform:uppercase;letter-spacing:-.005em;
+               transition:transform .5s cubic-bezier(.22,1,.36,1)}
+  .toc-row:hover .nm{transform:translateX(14px);background:var(--tex) center/cover;-webkit-background-clip:text;background-clip:text;color:transparent;filter:brightness(1.6)}
+  .toc-row .tags{display:flex;flex-wrap:wrap;gap:6px}
+  .toc-row .tags span{border:1px solid var(--line);border-radius:99px;padding:4px 10px;font-size:11px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}
+  .toc-row .yr{color:var(--muted);font-size:13px;white-space:nowrap}
+  /* étoile creuse et discrète en bout de ligne ; elle se remplit doucement au survol */
+  .toc-row .go{justify-self:end;display:block;width:16px;height:16px;color:var(--slate);opacity:.55;transition:transform .5s cubic-bezier(.22,1,.36,1),opacity .4s,color .4s}
+  .toc-row .go svg{display:block;width:100%;height:100%}
+  .toc-row .go polygon{transition:fill .4s}
+  .toc-row:hover .go{opacity:1;color:#9DB7C1;transform:rotate(36deg) scale(1.15)}
+  .toc-row:hover .go polygon{fill:currentColor}
+  .toc-row.hide{display:none}
+  .toc-foot{display:flex;justify-content:flex-end;margin-top:clamp(16px,2.5vh,28px)}
+
+  /* ── Vue « Tous les projets » (grille plein écran) ───── */
+  .all{position:fixed;inset:0;z-index:55;background:#000;overflow-y:auto;display:none;opacity:0;transition:opacity .35s}
+  .all.open{display:block}
+  .all.show{opacity:1}
+  .all-top{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
+           padding:16px var(--gut);background:rgba(0,0,0,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .all-top h2{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3vw,44px);line-height:1}
+  .all-top h2 small{font-family:var(--sans);font-size:12px;color:var(--slate);margin-left:12px;letter-spacing:.03em;text-transform:uppercase;vertical-align:middle}
+  .all-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:clamp(16px,2vw,28px);padding:clamp(24px,4vh,48px) var(--gut) 80px}
+  .card{display:block;text-align:left;width:100%}
+  .card .thumb{display:block;position:relative;aspect-ratio:1920/994;border-radius:4px;overflow:hidden;background:#111}
+  .card .thumb img{position:absolute;left:0;bottom:0;width:100%;transition:transform .9s cubic-bezier(.22,1,.36,1)}
+  /* légende fine sous chaque vignette : titre en romain, petit, puis catégories en texte simple */
+  .card .row{display:flex;align-items:baseline;gap:10px;margin-top:14px}
+  .card .no{font-family:var(--sans);color:var(--slate);font-size:10.5px;letter-spacing:.08em}
+  .card .nm{font-family:var(--serif);font-size:clamp(17px,1.35vw,21px);line-height:1.15;letter-spacing:.005em;transition:opacity .3s}
+  .card:hover .nm{opacity:.6}
+  .card .yr{margin-left:auto;color:var(--muted);font-size:11px;letter-spacing:.04em;white-space:nowrap}
+  .card .tags{display:flex;flex-wrap:wrap;gap:0;margin-top:6px;padding-left:calc(10.5px * 1.6 + 10px)}
+  .card .tags span{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+  .card .tags span+span::before{content:'·';margin:0 .55em}
+  .card[hidden]{display:none}
+  .toc-row.show{animation:rowIn .5s cubic-bezier(.22,1,.36,1) both}
+  @keyframes rowIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  .peek{position:fixed;left:0;top:0;z-index:30;width:min(30vw,420px);aspect-ratio:1920/994;border-radius:6px;overflow:hidden;pointer-events:none;
+        opacity:0;transform:translate(40px,-50%) scale(.85) rotate(-2deg);transition:opacity .3s,transform .4s cubic-bezier(.22,1,.36,1)}
+  .peek.on{opacity:1;transform:translate(40px,-50%) scale(1) rotate(0)}
+  .peek.left{transform:translate(calc(-100% - 40px),-50%) scale(.85) rotate(2deg)}
+  .peek.left.on{transform:translate(calc(-100% - 40px),-50%) scale(1) rotate(0)}
+  .peek img{position:absolute;inset:auto 0 0 0;width:100%}
+  .peek.photo img{inset:0;height:100%;object-fit:cover}
+
+  /* ── Chapitre « Identité visuelle » ─────────────────── */
+  .chapter{position:relative;height:100svh;min-height:560px;display:grid;place-items:center;overflow:hidden;background:#1d2419}
+  .chapter .bg{position:absolute;inset:-8%;background:var(--tex) center/cover;will-change:transform}
+  .chapter .bg::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 30%,rgba(0,0,0,.45))}
+  /* écran d'ouverture : le nom du projet en grand */
+  .chapter-title{position:relative;text-align:center;padding:0 var(--gut)}
+  .chapter-title h2{font-family:var(--serif);font-weight:600;font-size:clamp(60px,11vw,200px);line-height:.86;text-transform:uppercase;color:#F2EEE3;letter-spacing:-.005em}
+  .chapter-title h2 .ln{display:block;overflow:hidden;padding-bottom:.04em}
+  .chapter-title h2 .ln span{display:block}
+  /* petite étoile entre les mentions d'un projet (comme le logo du bandeau) */
+  .mini-star{display:inline-block;width:.85em;height:.85em;margin:0 .55em;vertical-align:-.08em}
+  .chap-kicker,.chap-cats{color:#DDE7EA;letter-spacing:.08em}
+  .chap-kicker{margin-bottom:clamp(14px,2.5vh,26px)}
+  .chap-cats{margin-top:clamp(16px,3vh,30px)}
+
+  /* ── Présentation projet ────────────────────────────── */
+  .intro{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,72px);align-items:center;
+         padding:clamp(60px,9vh,110px) var(--gut) clamp(40px,6vh,80px)}
+  .intro h3{font-family:var(--serif);font-weight:400;font-size:clamp(58px,8.6vw,150px);line-height:.86;text-transform:uppercase;letter-spacing:-.01em}
+  .intro .kicker{margin-bottom:22px}
+  .intro .desc{font-family:var(--serif);font-size:clamp(17px,1.35vw,21px);line-height:1.45;margin-top:32px;max-width:34em;color:rgba(238,233,221,.86)}
+  /* infos du projet : 4 colonnes de même largeur sur tous les projets : les textes longs passent à la ligne */
+  .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 28px;margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
+  .facts div{display:flex;flex-direction:column;gap:3px}
+  /* l'année est toujours dans la dernière colonne ; avec 3 infos, la 2e prend la place libre */
+  .facts > div:last-child{grid-column:4}
+  .facts > div:nth-child(2):nth-last-child(2){grid-column:2 / span 2}
+  .facts b{font-weight:400;font-size:14px;line-height:1.4}
+  .crop{position:relative;overflow:hidden;border-radius:4px;background:#111}
+  .crop img{position:absolute;right:0;bottom:0;max-width:none}
+
+  /* Slow Fashion Map : affiche à languettes à arracher */
+  /* MG × OL : deux iPhone récents avec les stories dans l'interface Instagram */
+  /* iPhone 17 Pro : cadre titane, bords fins, Dynamic Island, présentés en 3D face à face */
+  .phones{display:flex;justify-content:center;align-items:center;gap:clamp(20px,3.5vw,56px);padding:4vh 0 6vh;perspective:1800px}
+  /* iPhone 17 Pro coloris Argent : coins arrondis proportionnels (≈ 12 mm sur 71,5 × 149,6 mm), cadre aluminium gris clair satiné */
+  .phone{position:relative;display:block;height:min(72vh,680px);aspect-ratio:71.5/149.6;padding:1.15%;border-radius:17.5% / 8.4%;cursor:zoom-in;
+         background:
+           linear-gradient(180deg,rgba(255,255,255,.7) 0%,rgba(255,255,255,0) 1.2%,rgba(255,255,255,0) 98.8%,rgba(0,0,0,.18) 100%),
+           linear-gradient(90deg,#9a9da2 0%,#f4f5f6 1.3%,#cfd1d4 3%,#b6b9bd 7%,#c4c6c9 50%,#b6b9bd 93%,#cfd1d4 97%,#f4f5f6 98.7%,#9a9da2 100%);
+         box-shadow:
+           inset 0 0 0 .5px rgba(255,255,255,.55),
+           inset 0 0 0 1.5px rgba(0,0,0,.35),
+           0 50px 80px -30px rgba(0,0,0,.85),0 24px 36px -18px rgba(0,0,0,.6),0 2px 6px rgba(0,0,0,.4);
+         transform-style:preserve-3d;transition:transform .8s cubic-bezier(.22,1,.36,1);animation:phFloat 6s ease-in-out infinite}
+  /* liseré où le verre rejoint le cadre + reflet du verre bombé sur les bords */
+  .phone::before{content:'';position:absolute;inset:1.15%;border-radius:16.4% / 7.85%;pointer-events:none;z-index:4;
+         box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),inset 0 1px 1px rgba(255,255,255,.18)}
+  .phone::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:5;
+         background:linear-gradient(115deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.05) 22%,rgba(255,255,255,0) 38%,rgba(255,255,255,0) 72%,rgba(255,255,255,.06) 100%)}
+  .phone.a{transform:rotateY(16deg) rotateZ(-2deg)}
+  .phone.b{transform:rotateY(-16deg) rotateZ(2deg);margin-top:8vh;animation-delay:-3s}
+  .phone:hover,.phone:focus-visible{transform:rotateY(0) rotateZ(0) scale(1.03)}
+  @keyframes phFloat{0%,100%{translate:0 0}50%{translate:0 -10px}}
+  /* boutons latéraux en aluminium, en léger relief sur la tranche */
+  .ph-btn{position:absolute;width:3px;border-radius:1.5px;background:linear-gradient(90deg,#8a8d92,#f1f2f3 45%,#c2c4c7 70%,#8a8d92);
+          box-shadow:0 0 1px rgba(0,0,0,.6)}
+  .ph-action{left:-2.5px;top:19%;height:4.2%}
+  .ph-vol1{left:-2.5px;top:27%;height:7.6%}
+  .ph-vol2{left:-2.5px;top:36.6%;height:7.6%}
+  .ph-power{right:-2.5px;top:29%;height:10.5%}
+  /* Commande de l'appareil photo : bouton en saphir, affleurant */
+  .ph-power::after{content:'';position:absolute;left:0;top:285%;width:3px;height:66%;border-radius:1.5px;
+          background:linear-gradient(90deg,#1b1c1f,#6b6f76 50%,#1b1c1f);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.25)}
+  /* bordures d'écran très fines */
+  .ph-screen{position:relative;display:flex;flex-direction:column;width:100%;height:100%;overflow:hidden;border-radius:16.4% / 7.85%;
+             background:#000;color:#fff;text-align:left;border:clamp(3px,.34vw,5px) solid #000}
+  /* Dynamic Island plus compacte, avec la caméra frontale */
+  .ph-island{position:absolute;top:1.25%;left:50%;width:25%;height:3%;transform:translateX(-50%);border-radius:99px;z-index:3;
+             background:radial-gradient(circle at 80% 50%,#1d2a3a 0,#0b1018 9%,#000 14%) #000;
+             box-shadow:inset 0 0 0 1px rgba(255,255,255,.04)}
+  .ph-status{display:flex;justify-content:space-between;align-items:center;padding:3.6% 9% 0 11%;height:6%;font:600 clamp(9px,.78vw,13px)/1 -apple-system,'SF Pro Text',var(--sans)}
+  .ph-ico{display:flex;align-items:center;gap:4px}
+  .ph-ico svg{height:clamp(7px,.62vw,10px);width:auto;fill:#fff;color:#fff}
+  /* Vidéo verticale dans un iPhone, à côté d'un court texte */
+  .pv-block{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,72px);align-items:center;padding:clamp(50px,9vh,110px) var(--gut) 0}
+  .pv-text h4{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.2vw,52px);line-height:1;margin-bottom:14px}
+  .phones.pv .phone{cursor:default}
+  .phones.pv .phone:hover{transform:rotateY(-10deg) rotateZ(1deg)}
+  /* télé + iPhone côte à côte : la télé prend la place, l'iPhone à sa hauteur */
+  .pv-block.duo{grid-template-columns:minmax(0,2.4fr) minmax(0,1fr);align-items:end;gap:clamp(20px,3vw,56px)}
+  .pv-block.duo .tv-wrap{padding:0}
+  .pv-block.duo{grid-template-columns:minmax(0,2.1fr) minmax(0,1.2fr)}
+  .pv-block.duo .phone{height:min(62vh,580px)}
+  /* iPhone MG : même finition sobre que les autres (aluminium satiné, reflet discret), presque de face */
+  /* bien de face, sans perspective : la vidéo remplit l'écran exactement, bord à bord */
+  .phones.pv .phone,.phones.pv .phone:hover{transform:none}
+  .phones.pv .ph-screen .pv-video,.phones.pv .pv-stills img{object-fit:cover;object-position:50% 50%}
+  /* coins de la vidéo : Safari ignore overflow:hidden + border-radius sur une vidéo dans un calque 3D ; on force le découpage arrondi */
+  .phones.pv .ph-screen{isolation:isolate;clip-path:inset(0 round 16.4% / 7.85%);
+       -webkit-mask-image:-webkit-radial-gradient(white,black);mask-image:radial-gradient(white,black)}
+  .phones.pv .pv-video,.phones.pv .pv-stills,.phones.pv .pv-stills img{border-radius:15.2% / 7.3%}
+  /* l'écran n'est jamais noir : images de la vidéo en fondu dessous, la vidéo n'apparaît que lorsqu'elle tourne vraiment */
+  .pv-stills{position:absolute;inset:0;z-index:0}
+  .pv-stills img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease}
+  .pv-stills img.on{opacity:1}
+  .ph-screen .pv-video{z-index:1;opacity:0;transition:opacity .4s}
+  .ph-screen .pv-video.live{opacity:1}
+  /* télé + iPhone : l'ensemble est centré sur la page, avec un écart régulier entre les deux */
+  .pv-block.duo{display:flex;justify-content:center;align-items:flex-end;gap:clamp(48px,9vw,170px)}
+  .pv-block.duo .tv-wrap{flex:0 1 auto;width:min(58vw,900px);margin-bottom:0}
+  .pv-block.duo .tv,.pv-block.duo .tv-stand{width:100%}
+  /* les deux boutons « Son » (télé et iPhone) sur la même ligne, même écart au-dessus */
+  .pv-block.duo .tv-sound{margin-top:18px}
+  .pv-block.duo .phones.pv .tv-sound{margin-top:0}
+  .pv-block.duo .phones.pv{flex:0 0 auto}
+  .pv-block.duo .phones.pv{padding:0}
+  /* télé + iPhone centrés verticalement, avec le même espace au-dessus et en dessous (ne colle plus au projet suivant) */
+  .pv-block{padding-bottom:clamp(60px,10vh,120px)}
+  .pv-block.duo{min-height:100svh;flex-wrap:wrap;align-content:center;padding:clamp(80px,12vh,140px) var(--gut)}
+  @media (max-width:900px){ .pv-block{grid-template-columns:1fr} .pv-block.duo{flex-direction:column;align-items:center} .pv-block.duo .tv-wrap{width:100%} }
+
+  /* Téléviseur récent (bordures fines, pied central) : le spot tourne dedans */
+  .tv-wrap{display:flex;flex-direction:column;align-items:center;padding:3vh 0 2vh}
+  .tv{position:relative;width:min(100%,760px);padding:.6%;border-radius:6px;
+       background:linear-gradient(180deg,#2b2c2f,#151617 60%,#0d0d0e);
+       box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),inset 0 1px 0 rgba(255,255,255,.12),0 40px 70px -30px rgba(0,0,0,.9)}
+  .tv-screen{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:2px;background:#000;box-shadow:inset 0 0 0 1px #000}
+  .tv-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .tv-glare{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.07) 0%,rgba(255,255,255,0) 35%,rgba(255,255,255,0) 80%,rgba(255,255,255,.03) 100%)}
+  .tv-led{position:absolute;left:50%;bottom:.2%;width:4px;height:2px;border-radius:2px;transform:translateX(-50%);background:#e8e8e8;opacity:.5}
+  .tv-stand{display:flex;flex-direction:column;align-items:center;width:min(100%,760px)}
+  .tv-stand i{display:block;width:9%;height:clamp(14px,2.4vw,26px);background:linear-gradient(90deg,#1a1b1d,#3a3b3f 50%,#1a1b1d)}
+  .tv-stand b{display:block;width:30%;height:clamp(5px,.7vw,8px);border-radius:3px;background:linear-gradient(180deg,#3a3b3f,#141415);box-shadow:0 14px 20px -8px rgba(0,0,0,.8)}
+  .tv-sound{margin-top:16px;border:1px solid var(--line);border-radius:99px;padding:5px 14px;color:var(--cream)}
+  .tv-sound[aria-pressed="true"]{background:var(--cream);color:#000}
+
+  /* iPhone seul, de face, avec une capture plein écran (fiches App Store) */
+  .phones.solo .phone{transform:rotateY(-10deg) rotateZ(1deg);animation:none}
+  .phones.solo .phone:hover,.phones.solo .phone:focus-visible{transform:rotateY(0) rotateZ(0) scale(1.03)}
+  /* les captures défilent comme un carrousel App Store */
+  .phones.solo{flex-direction:column;gap:18px}
+  /* Safari : l'écran est posé juste devant les couches de la tranche, sinon elles peuvent le masquer (écran noir) */
+  .phones.solo .ph-screen{transform:translateZ(2px)}
+  /* iPhone incliné en 3D : Safari ignore alors overflow:hidden + border-radius, et les captures rectangulaires dépassent aux coins ;
+     on force le découpage arrondi de l'écran (même correctif que l'iPhone MG) */
+  .phones.solo .ph-screen{isolation:isolate;clip-path:inset(0 round 16.4% / 7.85%);
+       -webkit-mask-image:-webkit-radial-gradient(white,black);mask-image:radial-gradient(white,black)}
+  .ph-slides{position:absolute;inset:0;display:flex;z-index:0;transition:transform 1s cubic-bezier(.65,0,.25,1)}
+  /* variante en fondu (Mac réglé sur « Réduire les animations ») */
+  .phones.solo.fade .ph-slides .ph-full{position:absolute;inset:0;opacity:0;transition:opacity .8s ease}
+  .phones.solo.fade .ph-slides .ph-full.on{opacity:1}
+  .ph-slides .ph-full{position:relative;flex:0 0 100%;width:100%;height:100%;object-fit:cover}
+  /* Fiche App Store dans l'iPhone : les captures sont vues comme dans l'App Store, en carrousel (nettes, pas de téléphone dans le téléphone) */
+  .as-screen{background:#fff;color:#000;display:flex;flex-direction:column;font-family:-apple-system,'SF Pro Text','Helvetica Neue',Arial,sans-serif;text-align:left}
+  .as-status{display:flex;justify-content:space-between;align-items:center;padding:3.8% 9% 0 11%;height:6%;font-weight:600;font-size:clamp(9px,.78vw,13px)}
+  .as-ico{display:flex;gap:4px;align-items:center}
+  .as-ico svg{height:clamp(7px,.62vw,10px);width:auto;fill:#000;color:#000}
+  .as-nav{padding:2% 5% 0;color:#0a84ff;font-size:clamp(9px,.8vw,13px)}
+  .as-head{display:flex;gap:4%;align-items:center;padding:4% 5% 3%}
+  .as-icon{flex:0 0 26%;aspect-ratio:1;border-radius:22%;background:#111;color:#fff;display:grid;place-items:center;
+           font-family:var(--serif);font-style:italic;font-size:clamp(18px,2vw,30px);box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+  .as-title{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .as-title b{font-size:clamp(12px,1.15vw,18px);font-weight:600}
+  .as-title i{font-style:normal;color:#8a8a8e;font-size:clamp(8px,.7vw,11px)}
+  .as-get{align-self:flex-start;margin-top:6px;background:#0a84ff;color:#fff;border-radius:99px;padding:3px 12px;font-weight:700;font-size:clamp(8px,.72vw,11px);text-transform:uppercase}
+  .as-info{display:flex;justify-content:space-around;margin:0 5%;padding:2.5% 0;border-top:1px solid #e5e5ea;border-bottom:1px solid #e5e5ea}
+  .as-info span{display:flex;flex-direction:column;align-items:center;gap:2px}
+  .as-info i{font-style:normal;color:#8a8a8e;font-size:clamp(6px,.55vw,9px);text-transform:uppercase;letter-spacing:.02em}
+  .as-info b{font-size:clamp(8px,.72vw,11px);color:#3a3a3c}
+  .as-shots{position:relative;overflow:hidden;margin-top:4%;padding:0 5%;flex:0 0 auto}
+  .as-track{display:flex;gap:3%;transition:transform .9s cubic-bezier(.65,0,.25,1);will-change:transform}
+  .as-track img{flex:0 0 60%;min-width:0;max-width:none;width:60%;aspect-ratio:680/1468;object-fit:cover;border-radius:clamp(6px,.7vw,10px);box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+  .as-dev{display:block;padding:2.5% 5% 0;color:#8a8a8e;font-size:clamp(7px,.62vw,10px)}
+  .as-tabs{margin-top:auto;display:flex;justify-content:space-around;padding:2.4% 2% 7%;border-top:1px solid #e5e5ea;background:#f9f9f9}
+  .as-tabs i{font-style:normal;font-size:clamp(6px,.52vw,8.5px);color:#8a8a8e}
+  .as-tabs i.on{color:#0a84ff}
+  .appstore .ph-bar{background:#000}
+  /* deux fiches côte à côte (Sézane + Showroomprivé) : iPhones en miroir, un peu plus petits pour tenir dans la colonne */
+  .as-duo{display:flex;justify-content:center;align-items:flex-start;gap:clamp(14px,2.4vw,40px)}
+  .as-duo .phones{padding-left:0;padding-right:0}
+  .as-duo .phones:only-child{padding:4vh 0 6vh}
+  .as-duo .phones:not(:only-child) .phone{height:min(60vh,560px)}
+  .as-duo .phones:first-child:not(:only-child) .phone{transform:rotateY(10deg) rotateZ(-1deg)}
+  .as-duo .phones:not(:only-child) .phone:hover,.as-duo .phones:not(:only-child) .phone:focus-visible{transform:rotateY(0) rotateZ(0) scale(1.03)}
+  #sezane .intro h3{font-size:clamp(34px,4.6vw,86px)}
+  .as-duo .phones:not(:only-child) .ph-floor{width:80%}
+  @media (max-width:900px){ .as-duo{gap:12px} .as-duo .phones:not(:only-child){flex:1 1 0;min-width:0}
+    .as-duo .phones:not(:only-child) .phone{height:auto;width:100%} .as-duo .phones:first-child:not(:only-child) .phone{transform:none} }
+  .ph-dots{display:flex;gap:6px}
+  .ph-dots i{width:6px;height:6px;border-radius:50%;background:rgba(238,233,221,.3);transition:background .4s,width .4s}
+  .ph-dots i.on{width:18px;border-radius:3px;background:var(--cream)}
+  .ph-full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+
+  /* ── Réalisme de l'iPhone ── */
+  /* épaisseur réelle (8,75 mm) : des couches de métal empilées derrière la face avant forment la tranche visible quand il est incliné */
+  .ph-depth{position:absolute;inset:0;border-radius:inherit;transform-style:preserve-3d;pointer-events:none}
+  .ph-depth i{position:absolute;inset:0;border-radius:17.5% / 8.4%;background:var(--m);transform:translateZ(calc(var(--z) * -1px));
+       box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+  /* séparations d'antenne sur le cadre */
+  .ph-ant{position:absolute;width:1.15%;height:.55%;background:rgba(20,21,24,.75);pointer-events:none;z-index:6}
+  .ph-ant.l1{left:0;top:9%} .ph-ant.l2{left:0;bottom:9%} .ph-ant.r1{right:0;top:9%} .ph-ant.r2{right:0;bottom:9%}
+  .ph-ant.t{top:0;left:22%;width:.55%;height:.55%} .ph-ant.b{bottom:0;right:22%;width:.55%;height:.55%}
+  /* barre d'accueil : s'adapte au fond (claire sur une image sombre, foncée sur une image claire) */
+  .ph-bar{position:absolute;left:50%;bottom:1.1%;width:34%;height:.55%;min-height:3px;transform:translateX(-50%);border-radius:99px;
+       background:#fff;mix-blend-mode:difference;opacity:.85;z-index:4;pointer-events:none}
+  /* reflet du verre : bande douce en haut à gauche + liseré lumineux sur le bord bombé */
+  .ph-glass{position:absolute;inset:0;border-radius:16.4% / 7.85%;pointer-events:none;z-index:5;
+       background:
+         radial-gradient(120% 60% at 0% 0%,rgba(255,255,255,.16),rgba(255,255,255,0) 55%),
+         linear-gradient(105deg,rgba(255,255,255,0) 58%,rgba(255,255,255,.07) 62%,rgba(255,255,255,0) 70%);
+       box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),inset 1px 1px 2px rgba(255,255,255,.12)}
+  /* ombre portée au sol, sous l'iPhone */
+  .phones.solo .phone::before{content:none}
+  .ph-floor{width:min(28vh,260px);height:22px;margin-top:-6px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.7),transparent 70%);filter:blur(4px)}
+  .ph-screen > .ph-island{z-index:3}
+  .ph-glare{position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,0) 32%,rgba(255,255,255,0) 75%,rgba(255,255,255,.05) 100%)}
+  .ph-home{position:absolute;bottom:1%;left:50%;width:34%;height:4px;transform:translateX(-50%);border-radius:99px;background:rgba(255,255,255,.85)}
+  .ig-story{position:relative;display:block;width:100%;aspect-ratio:9/16;border-radius:8px;overflow:hidden;margin-top:1%}
+  .ig-story img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .ig-bars{position:absolute;top:2%;left:3%;right:3%;display:flex;gap:4px}
+  .ig-bars i{flex:1;height:2px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden;position:relative}
+  .ig-bars i.done{background:#fff}
+  .ig-bars i.run::after{content:'';position:absolute;inset:0;background:#fff;transform-origin:left;animation:igRun 6s linear infinite}
+  @keyframes igRun{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  .ig-head{position:absolute;top:4.3%;left:3.5%;right:3.5%;display:flex;align-items:center;gap:7px;font:600 clamp(8px,.72vw,12px)/1 -apple-system,'SF Pro Text',var(--sans);text-shadow:0 1px 3px rgba(0,0,0,.45)}
+  .ig-av{width:clamp(18px,1.8vw,28px);aspect-ratio:1;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
+  .ig-time{opacity:.7;font-weight:400}
+  .ig-more{margin-left:auto;width:clamp(10px,.9vw,14px);fill:#fff}
+  .ig-x{width:clamp(9px,.8vw,12px);color:#fff}
+  .ig-reply{display:flex;align-items:center;gap:10px;padding:3.2% 4% 0;color:#fff}
+  .ig-input{flex:1;border:1px solid rgba(255,255,255,.5);border-radius:99px;padding:6px 12px;font:400 clamp(8px,.72vw,12px)/1.2 -apple-system,'SF Pro Text',var(--sans);opacity:.9}
+  .ig-reply svg{width:clamp(14px,1.3vw,20px);flex:0 0 auto}
+  @media (max-width:900px){ .phones{gap:12px;perspective:none} .phone{height:auto;width:calc((100vw - 2*var(--gut) - 12px) / 2)} .phone.a,.phone.b{transform:none} .phone.b{margin-top:6vh} }
+  @media (prefers-reduced-motion:reduce){ .phone,.ig-bars i.run::after{animation:none} }
+
+  /* affiche agrandie, légèrement tournée vers la droite, qui flotte doucement */
+  .tear{position:relative;aspect-ratio:1080/1350;height:min(70vh,640px);width:auto;max-width:100%;margin:0 auto;user-select:none;-webkit-user-select:none;
+        scale:1.06;rotate:3deg;animation:posterFloat 7s ease-in-out infinite}
+  @keyframes posterFloat{0%,100%{rotate:3deg;translate:0 0}50%{rotate:4deg;translate:0 -8px}}
+  .tear > *{position:absolute;inset:0;background:url('assets/sfm/affiche-languettes.png') center/100% 100% no-repeat}
+  /* les languettes se balancent comme au vent (propriété « rotate », indépendante des animations d'arrachage) */
+  .tear .tab{cursor:pointer;will-change:transform;transition:transform .35s cubic-bezier(.22,1,.36,1),filter .35s;
+             animation:tabSway 3.2s ease-in-out infinite}
+  .tear .tab:nth-child(2){animation-duration:3.7s;animation-delay:-.6s}
+  .tear .tab:nth-child(3){animation-duration:2.9s;animation-delay:-1.4s}
+  .tear .tab:nth-child(4){animation-duration:3.5s;animation-delay:-.3s}
+  .tear .tab:nth-child(5){animation-duration:3.1s;animation-delay:-2s}
+  .tear .tab:nth-child(6){animation-duration:3.9s;animation-delay:-1s}
+  @keyframes tabSway{0%,100%{rotate:-1.6deg}50%{rotate:1.8deg}}
+  .tear .tab:hover{transform:rotate(-3deg) translateY(4px);filter:drop-shadow(0 8px 10px rgba(0,0,0,.45))}
+  .tear .tab:focus-visible{outline:none;filter:drop-shadow(0 0 0 #9DB7C1) drop-shadow(0 0 6px #9DB7C1)}
+  .tear .tab.gone{pointer-events:none;animation:none}
+  .tear-wrap{padding:2vh 0}
+  /* l'indication se lit juste sous les languettes, centrée ; « Recoller » en dessous */
+  .tear-wrap .pile-bar{max-width:100%;margin-top:-4vh;flex-direction:column;justify-content:center;gap:14px;text-align:center;position:relative;z-index:1}
+  @media (prefers-reduced-motion:reduce){ .tear,.tear .tab{animation:none} }
+  .page.free img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .card .thumb.fit img{inset:0;height:100%;object-fit:cover}
+
+  /* Antidote : pile d'étiquettes qui tombent */
+  .pile{position:relative;overflow:hidden;border-radius:4px;background:#000;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+  .pile:active{cursor:grabbing}
+  .pile img{position:absolute;left:0;top:0;display:block;user-select:none;-webkit-user-drag:none;pointer-events:none;will-change:transform;
+            box-shadow:0 6px 18px rgba(0,0,0,.35)}
+  .pile.static img{position:absolute}
+  .pile-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px}
+
+  /* Maison Mère : les Maisons */
+  .houses{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;margin:0 var(--gut);border-radius:6px;overflow:hidden}
+  .house{position:relative;aspect-ratio:3/4;display:grid;place-items:center;background:var(--bg);transition:background .45s}
+  .house svg{width:62%;height:auto;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+  .house svg path{fill:var(--fg);transition:fill .45s}
+  .house svg text{fill:var(--bg);transition:fill .45s;font-family:var(--serif)}
+  .house:hover{background:var(--fg)}
+  .house:hover svg{transform:translateY(-6px) rotate(-4deg) scale(1.06)}
+  .house:hover svg path{fill:var(--bg)}
+  .house:hover svg text{fill:var(--fg)}
+  .house .cap{position:absolute;left:12px;bottom:10px;font-size:11px;letter-spacing:.03em;color:#111;text-transform:uppercase;opacity:.75}
+  .houses-note{padding:14px var(--gut) 0}
+
+  /* Vestiges : titre fragmenté */
+  .frag{display:inline-block;white-space:nowrap}
+  .frag span{display:inline-block;will-change:transform}
+  .frag .sp{width:.28em}
+  .fragmented{padding:14vh var(--gut) 4vh;cursor:default}
+  .vv-logo{position:relative;display:block;width:min(88vw,1100px);aspect-ratio:1800/240;margin:0 auto}
+  .vv-logo i{position:absolute;background:url('assets/vv/logo.png') no-repeat;background-size:1600% 300%;will-change:transform}
+  .fragmented-sub{text-align:center;font-family:var(--serif);font-style:italic;font-size:clamp(18px,1.8vw,28px);color:var(--muted);padding-bottom:12vh}
+
+  /* Vestiges : iconographie des matériaux (icônes découpées en bandes) */
+  .mats{padding:0 var(--gut) clamp(40px,8vh,90px)}
+  .mats-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:clamp(20px,4vh,44px)}
+  .mats-head h4{font-family:var(--serif);font-weight:400;font-size:clamp(22px,2.2vw,36px);text-transform:uppercase;letter-spacing:.01em}
+  .mats-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(8px,1.4vw,24px) clamp(8px,1.2vw,20px)}
+  .mat{position:relative;display:flex;flex-direction:column;align-items:center;cursor:crosshair}
+  .mat::before{content:'';position:absolute;inset:0 0 34px;border-radius:6px;background:radial-gradient(circle at 50% 50%,rgba(157,183,193,.10),transparent 65%);opacity:0;transition:opacity .5s}
+  .mat:hover::before{opacity:1}
+  .mat-icon{position:relative;width:100%;aspect-ratio:1;clip-path:inset(0 0 0 3%);filter:brightness(1.7)}
+  .mat-icon i{position:absolute;left:0;right:0;background-repeat:no-repeat;will-change:transform}
+  .mat figcaption{font-family:var(--serif);font-size:clamp(17px,1.6vw,26px);margin-top:4px;transition:letter-spacing .5s,color .5s}
+  .mat:hover figcaption{letter-spacing:.08em;color:#B9CFD7}
+  @media (max-width:900px){ .mats-grid{grid-template-columns:repeat(3,minmax(0,1fr))} }
+
+  /* Antidote : palette */
+  .palette{display:flex;height:min(78vh,720px);margin:0 var(--gut);border-radius:6px;overflow:hidden;font-family:'Avenir Next','DM Sans',Arial,sans-serif}
+  .sw{flex:1;position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(14px,1.6vw,26px);background:var(--c);color:var(--t);
+      transition:flex .6s cubic-bezier(.22,1,.36,1);text-align:left;overflow:hidden}
+  .sw:hover,.sw:focus-visible{flex:2.3}
+  .sw h4{font-size:clamp(15px,1.4vw,22px);font-weight:700;white-space:nowrap}
+  .sw p{font-size:clamp(13px,1vw,16px);line-height:1.4;max-width:19em;margin-top:14px;opacity:.9}
+  .sw .hex{font-size:clamp(13px,1.1vw,17px);font-weight:600;letter-spacing:.02em}
+  .palette-note{padding:14px var(--gut) 0}
+  /* Antidote : les trois kits suspendus, immobiles */
+  .kits{padding:clamp(48px,8vh,96px) var(--gut) clamp(10px,2vh,24px)}
+  .kits-head{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap}
+  .kits-sub{font-family:var(--serif);font-style:italic;font-size:clamp(16px,1.3vw,20px);color:var(--muted);margin-top:10px;max-width:none;hyphens:none;-webkit-hyphens:none}
+  .kits-head h4{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.2vw,52px);line-height:1}
+  .kits-stage{display:flex;justify-content:center;align-items:flex-end;gap:clamp(12px,3.5vw,56px);padding-top:clamp(24px,5vh,56px)}
+  .kit{position:relative;margin:0;width:clamp(90px,14vw,210px);display:flex;flex-direction:column;align-items:center;cursor:pointer;
+       transition:opacity .5s,filter .5s}
+  .kit::before{content:'';position:absolute;left:50%;top:45%;width:120%;aspect-ratio:1;transform:translate(-50%,-50%) scale(.6);border-radius:50%;
+       background:radial-gradient(circle,var(--c) 0%,transparent 62%);opacity:0;filter:blur(30px);transition:opacity .6s,transform .8s cubic-bezier(.22,1,.36,1);pointer-events:none}
+  .kit-lift{position:relative;width:100%;transition:transform .7s cubic-bezier(.22,1,.36,1)}
+  .kit-swing{transform-origin:50% 3%}
+  .kit-swing img{display:block;width:100%;height:auto;filter:drop-shadow(0 26px 30px rgba(0,0,0,.45))}
+  .kit-shadow{width:70%;height:14px;margin-top:14px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.55),transparent 70%);transition:transform .7s cubic-bezier(.22,1,.36,1),opacity .7s}
+  .kit figcaption{margin-top:18px;text-align:center;display:flex;flex-direction:column;gap:6px;opacity:.55;transform:translateY(6px);transition:opacity .5s,transform .5s}
+  .kit figcaption b{font-family:var(--serif);font-weight:400;font-size:clamp(15px,1.5vw,22px)}
+  .kit figcaption .meta{max-width:22ch;margin:0 auto}
+  .kit:hover::before{opacity:.55;transform:translate(-50%,-50%) scale(1)}
+  .kit:hover .kit-lift{transform:translateY(-22px) scale(1.05)}
+  .kit:hover .kit-shadow{transform:scale(.72);opacity:.55}
+  .kit:hover figcaption{opacity:1;transform:none}
+  .kits-stage:hover .kit:not(:hover){opacity:.45;filter:saturate(.6)}
+  @media (max-width:700px){ .kit figcaption .meta{display:none} }
+  /* Antidote : blocs et visuels rapprochés */
+  #antidote .kits{padding-top:clamp(28px,5vh,56px);padding-bottom:0}
+  #antidote .kits-stage{padding-top:clamp(16px,3vh,36px)}
+  #antidote .reel{padding-top:clamp(24px,4vw,48px)}
+  #antidote .track{gap:clamp(6px,.6vw,10px)}
+
+  /* ── Pellicule horizontale des pages ────────────────── */
+  .reel{position:relative;overflow:hidden;padding:clamp(60px,8vw,110px) 0}
+  .reel-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:0 var(--gut) 22px}
+  .reel-head .serif{font-size:clamp(22px,2vw,32px);font-style:italic}
+  .progress{height:1px;background:var(--line);margin:0 var(--gut) 26px;position:relative}
+  .progress i{position:absolute;inset:0;background:var(--cream);transform-origin:left;transform:scaleX(0)}
+  .reel-ctrl{display:flex;align-items:center;gap:10px}
+  .reel-ctrl .meta{margin-right:8px}
+  .r-btn{width:42px;height:42px;border-radius:50%;border:1px solid rgba(238,233,221,.35);display:grid;place-items:center;font-size:16px;transition:background .3s,color .3s,opacity .3s}
+  .r-btn:hover:not(:disabled){background:var(--cream);color:#000}
+  .r-btn:disabled{opacity:.25;cursor:default}
+  .track{display:flex;gap:clamp(12px,1.4vw,22px);padding:0 var(--gut);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--gut);
+         scrollbar-width:none;overscroll-behavior-x:contain;cursor:grab}
+  .track::-webkit-scrollbar{display:none}
+  .track.dragging{cursor:grabbing;scroll-snap-type:none;user-select:none}
+  .track.dragging .page{pointer-events:none}
+  .page{position:relative;flex:0 0 auto;height:min(62vh,calc((100vw - 2*var(--gut))/1.932*.72));aspect-ratio:1920/994;border-radius:4px;overflow:hidden;background:#111;cursor:zoom-in;scroll-snap-align:start}
+  .page img{position:absolute;left:0;bottom:0;width:100%;height:auto;transition:transform .9s cubic-bezier(.22,1,.36,1)}
+  .page .no{position:absolute;right:10px;top:10px;background:rgba(0,0,0,.6);color:var(--cream);border-radius:99px;padding:3px 9px;opacity:0;transition:opacity .3s}
+  .page:hover .no,.page:focus-visible .no{opacity:1}
+  .page:focus-visible{outline:2px solid var(--cream);outline-offset:3px}
+
+  /* ── À propos / CV ──────────────────────────────────── */
+  .about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,90px);padding:clamp(60px,8vh,100px) var(--gut) clamp(90px,12vh,150px);border-top:1px solid var(--line)}
+  /* la photo prend toute la hauteur du CV */
+  /* la photo garde ses proportions (entière, sans bandes) et reste visible pendant qu'on lit le CV */
+  .about-photo{position:sticky;top:76px;align-self:start;height:calc(100svh - 110px);min-height:520px}
+  .about-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;border-radius:4px;filter:grayscale(1) contrast(1.05)}
+  /* expériences : une seule colonne, dates à gauche, détail à droite */
+  .cv-block li.xp{display:grid;grid-template-columns:clamp(84px,8vw,120px) minmax(0,1fr);gap:20px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+  .cv-block li.xp:last-child{border-bottom:0;padding-bottom:0}
+  .cv-block li.xp em{font-style:normal;font-family:var(--serif);font-size:clamp(17px,1.4vw,22px);color:#B9CFD7;line-height:1.1}
+  .about-txt h2{font-family:var(--serif);font-weight:400;font-size:clamp(52px,7vw,120px);line-height:.88;text-transform:uppercase;filter:brightness(2) saturate(1.1);margin:10px 0 22px}
+  .about-lead{font-size:clamp(20px,1.7vw,27px);line-height:1.35;max-width:30em;color:rgba(238,233,221,.9)}
+  .cv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 40px;margin-top:clamp(36px,6vh,64px);padding-top:28px;border-top:1px solid var(--line)}
+  .cv-wide{grid-column:1/-1}
+  .cv-block h3{margin-bottom:14px}
+  .cv-block ul{list-style:none;display:grid;gap:16px}
+  .cv-block b{display:block;font-weight:500;font-size:15px}
+  .cv-block span{display:block;color:var(--muted);font-size:13.5px;margin-top:2px}
+  .cv-block p{font-size:14px;color:rgba(238,233,221,.78);margin-top:6px;max-width:44em}
+  .cv-wide ul{grid-template-columns:1fr;gap:18px}
+  .pills{display:flex;flex-wrap:wrap;gap:6px}
+  .pills span{display:inline-block;margin:0;border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:12.5px;color:var(--cream)}
+  .about-cta{margin-top:40px;width:auto;display:inline-flex;padding:16px 30px}
+  /* Slow Fashion Map : le site en direct dans une fenêtre de navigateur */
+  .site-block{padding:0 var(--gut) clamp(10px,2vh,24px)}
+  /* une seule ligne au-dessus du Mac : légende + petit bouton */
+  .site-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;width:min(100%,calc(80vh * 1.62));margin:0 auto 14px}
+  .site-btn{padding:7px 14px;font-size:12px}
+  /* ordinateur portable dessiné en CSS : l'écran s'ouvre au scroll, le site tourne en direct dedans */
+  /* MacBook Air 2025, coloris « minuit » (noir), vu de face ; écran 1440 × 936 */
+  .laptop{position:relative;width:min(100%,calc(80vh * 1.62));margin:0 auto;perspective:2200px}
+  /* Mac compact (expérience interactive) */
+  .laptop.sm{width:min(100%,calc(58vh * 1.62),860px)}
+  .site-bar.sm{width:min(100%,calc(58vh * 1.62),860px)}
+  .demo-block{padding-top:clamp(20px,4vh,50px)}
+  /* lignes droites des MacBook récents : angles à peine arrondis */
+  .lid{position:relative;width:88%;margin:0 auto;background:#07080b;border-radius:clamp(8px,.9vw,14px) clamp(8px,.9vw,14px) 0 0;
+       padding:1.1% 1.1% 2.2%;border:2px solid #2e3440;border-bottom:0;box-shadow:inset 0 0 0 3px #030305;
+       transform-origin:50% 100%;will-change:transform}
+  /* base plate du MacBook, avec son encoche centrale */
+  .base{position:relative;width:100%;height:clamp(10px,1.2vw,18px);border-radius:2px 2px clamp(6px,.7vw,10px) clamp(6px,.7vw,10px);
+        background:linear-gradient(#3a404c,#262a33 40%,#16181e 85%,#0b0c10);box-shadow:inset 0 1px 0 #5a6272,0 18px 40px rgba(0,0,0,.6)}
+  .scoop{position:absolute;left:50%;top:0;width:14%;height:40%;transform:translateX(-50%);border-radius:0 0 6px 6px;background:linear-gradient(#5d6574,#3a404c)}
+  .screen{position:relative;width:100%;aspect-ratio:1440/936;overflow:hidden;border-radius:clamp(5px,.6vw,9px) clamp(5px,.6vw,9px) 0 0;background:#111}
+  .screen iframe{position:absolute;left:0;top:0;width:1440px;height:936px;border:0;transform-origin:0 0;background:#f3f1ec}
+  .cam-notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:10.5%;height:3.6%;background:#0a0c11;
+             border-radius:0 0 clamp(6px,.8vw,12px) clamp(6px,.8vw,12px);display:grid;place-items:center;pointer-events:none;z-index:2}
+  .cam-notch i{width:clamp(4px,.4vw,7px);aspect-ratio:1;border-radius:50%;background:#1b2536;box-shadow:0 0 0 1px #000,inset 0 0 2px #3a5a7a}
+
+  /* Édition : livre qui se feuillette en 3D (2 pages côte à côte ; --pr = largeur / hauteur d'une page) */
+  .fb-wrap{display:flex;flex-direction:column;align-items:center;gap:16px}
+  .fb{position:relative;width:min(100%,calc(66vh * 2 * var(--pr,.72)),780px);aspect-ratio:calc(2 * var(--pr,.72));perspective:2600px;cursor:pointer}
+  .fb-book{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.65,0,.35,1)}
+  .fb.closed .fb-book{transform:translateX(-25%)}           /* fermé : seule la couverture, centrée */
+  .fb.ended .fb-book{transform:translateX(25%)}             /* refermé à la fin : la 4e de couverture, centrée */
+  .fb-sheet{position:absolute;left:50%;top:0;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;
+       transition:transform 1.25s cubic-bezier(.645,.045,.355,1)}
+  .fb-sheet.flipped{transform:rotateY(-180deg)}
+  .fb-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#f3f0ea center/cover no-repeat;
+       box-shadow:0 18px 40px -18px rgba(0,0,0,.7)}
+  .fb-face.front{border-radius:0 3px 3px 0}
+  .fb-face.back{transform:rotateY(180deg);border-radius:3px 0 0 3px}
+  /* ombre de la reliure et léger volume de la page */
+  .fb-face::after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit}
+  .fb-face.front::after{background:linear-gradient(90deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,.08) 5%,rgba(0,0,0,0) 12%,rgba(255,255,255,.04) 70%,rgba(0,0,0,.06) 100%)}
+  .fb-face.back::after{background:linear-gradient(270deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,.08) 5%,rgba(0,0,0,0) 12%,rgba(255,255,255,.04) 70%,rgba(0,0,0,.06) 100%)}
+  /* reflet qui passe sur la page pendant qu'elle tourne */
+  .fb-sheet.turning .fb-face::after{animation:fbShade 1.25s cubic-bezier(.645,.045,.355,1)}
+  @keyframes fbShade{50%{box-shadow:inset 0 0 0 999px rgba(0,0,0,.12)}}
+  .fb-cap{text-align:center}
+  /* StPageFlip : livre ouvert en double page, immobile, sur le fond noir */
+  .pf-host{position:relative;z-index:1;width:min(100% - 80px,calc(62vh * 2 * .667),760px)}
+  .pf-page{background:#fff;overflow:hidden}
+  /* page entière, jamais coupée : le fond blanc de la page complète l'espace ; la couverture (photo pleine page) remplit tout */
+  .pf-img.full{object-fit:fill}
+  .pf-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;user-select:none;-webkit-user-drag:none}
+  .pf-host .stf__parent{position:relative;z-index:2;cursor:grab}
+  /* lumière douce derrière le livre, pour le détacher du noir */
+  .pf-halo{position:absolute;left:-12%;right:-12%;top:-18%;bottom:-24%;z-index:-1;pointer-events:none;
+       background:radial-gradient(closest-side,rgba(255,255,255,.07),rgba(255,255,255,0))}
+  /* couverture rigide qui dépasse autour du bloc de pages */
+  /* couverture rigide gris anthracite, grain de toile, qui encadre le bloc de pages (comme le mockup de référence) */
+  .pf-board{position:absolute;inset:-1.6% -4.2% -2.6% -4.2%;z-index:0;border-radius:4px;pointer-events:none;
+       background:
+         url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+         linear-gradient(135deg,#4a4b4f 0%,#36373a 40%,#2a2b2e 100%);
+       box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),inset 0 2px 3px rgba(255,255,255,.08),0 40px 60px -26px rgba(0,0,0,.95)}
+  /* épaisseur du bloc de pages : tranches serrées sur les bords extérieurs, plus un fin liseré en bas */
+  .pf-edge{position:absolute;inset:0;z-index:1;pointer-events:none;background:#ebe7df;
+       box-shadow:0 1px 0 #d9d3c8,0 2px 0 #efebe4,0 3px 0 #cfc8bc,0 4px 0 #c2baac}
+  /* grain du papier sur chaque page */
+  .pf-page::after{content:'';position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.55;
+       background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .52  0 0 0 0 .47  0 0 0 .22 0'/></filter><rect width='100%' height='100%' filter='url(%23p)'/></svg>")}
+  /* ombre de contact entre le bloc de pages et la couverture */
+  .pf-board::after{content:'';position:absolute;inset:1.2% 3.8% 2% 3.8%;border-radius:2px;box-shadow:0 0 14px 4px rgba(0,0,0,.55)}
+  .pf-edge::before,.pf-edge::after{content:'';position:absolute;top:.4%;bottom:-.6%;transition:width 1.2s cubic-bezier(.645,.045,.355,1);
+       background:repeating-linear-gradient(90deg,#f3f0ea 0 1px,#d7d1c6 1px 2px,#ece8e1 2px 3px,#cbc4b8 3px 4px)}
+  /* l'épaisseur de chaque côté suit l'avancée dans le livre (--lw / --rw mis à jour à chaque page) */
+  .pf-edge::before{right:100%;width:var(--lw,1.2%);border-radius:2px 0 0 2px;box-shadow:inset 6px 0 8px -4px rgba(0,0,0,.35)}
+  .pf-edge::after{left:100%;width:var(--rw,3.6%);border-radius:0 2px 2px 0;box-shadow:inset -6px 0 8px -4px rgba(0,0,0,.35)}
+  /* pincement de la reliure en haut et en bas du pli */
+  .pf-gutter::before{content:'';position:absolute;left:47%;width:6%;top:-1%;bottom:-1%;
+       background:radial-gradient(50% 2.2% at 50% 0%,rgba(0,0,0,.55),rgba(0,0,0,0)),radial-gradient(50% 2.6% at 50% 100%,rgba(0,0,0,.6),rgba(0,0,0,0))}
+  /* lumière d'ambiance : léger voile d'ombre en haut à gauche */
+  .pf-gutter::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,0,0,.16) 0%,rgba(0,0,0,0) 38%,rgba(0,0,0,0) 80%,rgba(0,0,0,.06) 100%)}
+  /* creux de la reliure et pages qui s'arrondissent vers le pli */
+  .pf-gutter{position:absolute;inset:0;z-index:3;pointer-events:none;
+       background:
+         /* bombé du papier : bord extérieur légèrement ombré, zone claire au tiers, creux profond au pli */
+         linear-gradient(90deg,rgba(0,0,0,.14) 0%,rgba(0,0,0,.03) 3%,rgba(255,255,255,.07) 22%,rgba(255,255,255,.03) 34%,rgba(0,0,0,0) 40%,
+                               rgba(0,0,0,.06) 44%,rgba(0,0,0,.18) 47.5%,rgba(0,0,0,.40) 49.4%,rgba(0,0,0,.52) 50%,rgba(0,0,0,.40) 50.6%,rgba(0,0,0,.18) 52.5%,rgba(0,0,0,.06) 56%,
+                               rgba(0,0,0,0) 60%,rgba(255,255,255,.03) 66%,rgba(255,255,255,.07) 78%,rgba(0,0,0,.03) 97%,rgba(0,0,0,.14) 100%),
+         /* légère ombre en haut et en bas des pages */
+         linear-gradient(180deg,rgba(0,0,0,.08) 0%,rgba(0,0,0,0) 4%,rgba(0,0,0,0) 95%,rgba(0,0,0,.10) 100%)}
+  /* ── Magazine (data-cover) : souple et fin, papier lisse — pas de couverture rigide ni de gros bloc de pages ── */
+  .pf-host.mag .pf-board{display:none}
+  .pf-host.mag .pf-halo{background:radial-gradient(closest-side,rgba(255,255,255,.10),rgba(255,255,255,0))}
+  .pf-host.mag .pf-edge{background:none;box-shadow:none}
+  /* tranche : quelques feuillets très fins, juste visibles sur les bords extérieurs */
+  .pf-host.mag .pf-edge::before,.pf-host.mag .pf-edge::after{top:.15%;bottom:-.25%;
+       background:repeating-linear-gradient(90deg,#f6f5f2 0 1px,#dcdad5 1px 2px);box-shadow:none}
+  .pf-host.mag .pf-edge::before{border-radius:1px 0 0 1px}
+  .pf-host.mag .pf-edge::after{border-radius:0 1px 1px 0}
+  /* papier couché : pas de grain, un léger reflet satiné qui glisse vers le pli */
+  .pf-host.mag .pf-page::after{mix-blend-mode:normal;opacity:1;
+       background:linear-gradient(90deg,rgba(255,255,255,0) 55%,rgba(255,255,255,.05) 80%,rgba(255,255,255,0) 100%)}
+  /* pli d'un magazine broché : creux court et doux, sans pincement ni voile d'ambiance */
+  .pf-host.mag .pf-gutter::before,.pf-host.mag .pf-gutter::after{display:none}
+  .pf-host.mag .pf-gutter{background:
+         linear-gradient(90deg,rgba(0,0,0,.05) 0%,rgba(0,0,0,0) 2%,rgba(0,0,0,0) 44%,
+                               rgba(0,0,0,.05) 46.5%,rgba(0,0,0,.16) 48.8%,rgba(0,0,0,.26) 50%,rgba(0,0,0,.14) 51.2%,rgba(255,255,255,.06) 52.4%,
+                               rgba(0,0,0,0) 55%,rgba(0,0,0,0) 98%,rgba(0,0,0,.05) 100%)}
+  /* magazine fermé (couverture seule à droite) : rien ne doit apparaître sur la moitié gauche vide */
+  .pf-host.mag.closed .pf-gutter,.pf-host.mag.closed .pf-edge::before{opacity:0}
+  .pf-host.mag .pf-gutter,.pf-host.mag .pf-edge::before{transition:opacity .4s}
+
+  /* ── scène : fond noir du book, le livre seul ── */
+  .fb-scene{position:relative;width:100%;display:grid;place-items:center;padding:clamp(10px,2vh,24px) 0}
+  /* livre vu légèrement de dessus */
+  .fb{z-index:1}
+  .pf-nav{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:18px;margin-top:clamp(18px,3vh,30px)}
+  .pf-nav .meta{min-width:5.5em;text-align:center}
+  .pf-nav .btn:hover{background:var(--cream);color:#000}
+  /* livre Publuu (iframe) : format double page, fond noir comme le site */
+  .publuu-wrap{width:100%;aspect-ratio:1.45;max-height:min(72vh,680px);background:#000}
+  .publuu-wrap iframe{display:block;width:100%;height:100%;border:0}
+  @media (max-width:900px){ .publuu-wrap{aspect-ratio:.9;max-height:80vh} }
+  .publuu-off{position:relative;display:grid;place-items:center;width:100%;height:100%}
+  .publuu-off img{width:100%;height:100%;object-fit:contain}
+  .publuu-off .btn{position:absolute;bottom:4%;left:50%;transform:translateX(-50%);background:#000}
+  .fb .fb-book{transform:rotateX(24deg)}
+  .fb.closed .fb-book{transform:rotateX(24deg) translateX(-25%)}
+  .fb.ended .fb-book{transform:rotateX(24deg) translateX(25%)}
+  /* épaisseur du bloc de pages (tranche visible en bas et sur le côté) */
+  .fb-stack{position:absolute;top:0;height:100%;width:50%;pointer-events:none;transform:translateZ(-1px);transition:opacity .5s;background:#ebe7df}
+  .fb-stack.r{left:50%;border-radius:0 3px 3px 0;box-shadow:1px 1.5px 0 #f5f2ec,2px 3px 0 #d8d2c7,3px 4.5px 0 #f3f0ea,4px 6px 0 #d2cbbf,5px 7.5px 0 #efebe4,6px 9px 0 #c9c1b4}
+  .fb-stack.l{left:0;border-radius:3px 0 0 3px;box-shadow:-1px 1.5px 0 #f5f2ec,-2px 3px 0 #d8d2c7,-3px 4.5px 0 #f3f0ea,-4px 6px 0 #d2cbbf,-5px 7.5px 0 #efebe4,-6px 9px 0 #c9c1b4}
+  /* ombre portée sur la surface, sous chaque moitié ouverte */
+  .fb-shadow{position:absolute;top:6%;height:100%;width:50%;pointer-events:none;transform:translateZ(-3px);background:rgba(55,42,28,.55);filter:blur(20px);transition:opacity .6s}
+  .fb-shadow.r{left:52%} .fb-shadow.l{left:-2%}
+  .fb.closed .fb-stack.l,.fb.closed .fb-shadow.l,.fb.ended .fb-stack.r,.fb.ended .fb-shadow.r{opacity:0}
+  @media (max-width:700px){ .fb .fb-book{transform:rotateX(14deg)} .fb.closed .fb-book{transform:rotateX(14deg) translateX(-25%)} .fb.ended .fb-book{transform:rotateX(14deg) translateX(25%)} }
+
+  /* Monoprix : l'affiche vitrine à plat, à côté du titre, hauteur limitée pour rester lisible d'un coup d'œil */
+  /* Monoprix : la bande « Visuels » remonte sous l'affiche */
+  #monoprix .intro{padding-bottom:0}
+  #monoprix .reel{padding-top:clamp(24px,4vw,48px)}
+  #monoprix .intro .crop{height:min(78vh,720px);width:auto;max-width:100%;margin:0 auto;background:none}
+  /* Back to Kawa : iPhone fourni (assets/kawasaki/iphone-vide.png, 806 × 1598). L'écran mesure 675 × 1466 px à partir de (69, 66),
+     coins ≈ 96 px ; l'encoche va de x 299 à 514 et de y 85 à 148. Les captures Instagram (920 × 2000) ont le même format que l'écran. */
+  .kw-phone{position:relative;display:block;height:min(82vh,760px);aspect-ratio:806/1598;margin:0 auto}
+  .kw-frame,.kw-island{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+  /* l'écran déborde de 2 px sous le cadre noir pour masquer le liseré clair de l'image d'origine */
+  .kw-screen{position:absolute;left:calc(8.561% - 2px);top:calc(4.130% - 2px);width:calc(83.747% + 4px);height:calc(91.740% + 4px);
+             overflow:hidden;background:#000;border-radius:14.2% / 6.55%;isolation:isolate;container-type:inline-size}
+  .kw-island{clip-path:inset(5.319% 36.104% 90.676% 37.097% round 999px);pointer-events:none}
+  .kw-status{position:absolute;left:0;right:0;top:0;height:6.9%;z-index:2;display:flex;justify-content:space-between;align-items:center;
+             padding:1.3% 9% 0 13%;background:#0c1014;color:#fff;font:600 4.4cqw/1 -apple-system,'SF Pro Text',var(--sans)}
+  .kw-ico{display:flex;align-items:center;gap:1.2cqw}
+  .kw-ico svg{height:2.7cqw;width:auto;fill:#fff;color:#fff}
+  .kw-home{position:absolute;left:50%;bottom:1.1%;width:36%;height:.42%;z-index:3;transform:translateX(-50%);border-radius:99px;background:rgba(255,255,255,.9)}
+  .kw-glass{position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(118deg,rgba(255,255,255,.1) 0%,rgba(255,255,255,.02) 28%,rgba(255,255,255,0) 45%)}
+  /* post Instagram : l'interface reste fixe, seule l'image du post (y 389 à 1539 sur 2000) glisse */
+  .kw-ui{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+  .kw-band{position:absolute;left:0;right:0;top:19.45%;height:57.5%;overflow:hidden}
+  .kw-track{display:flex;height:100%;transition:transform .75s cubic-bezier(.65,0,.25,1)}
+  .kw-slide{position:relative;flex:0 0 100%;height:100%;overflow:hidden}
+  .kw-slide img{position:absolute;left:0;width:100%;height:173.913%;max-width:none}
+  /* points du carrousel redessinés par-dessus ceux de la capture (y ≈ 1574 sur 2000) pour suivre l'image affichée */
+  .kw-dots{position:absolute;left:39%;width:22%;top:77.9%;height:1.6%;display:flex;justify-content:center;align-items:center;gap:1cqw;background:rgb(11,14,21)}
+  .kw-dots i{width:1.15cqw;height:1.15cqw;border-radius:50%;background:rgba(255,255,255,.35);transition:background .3s}
+  .kw-dots i.on{background:#3897f0}
+  /* bannière 300 × 600 en plein écran, l'encoche posée par-dessus ; l'écran étant un peu plus haut que le GIF (1:2,17 contre 1:2),
+     seuls les bords gauche et droit sont légèrement rognés, jamais le haut ni le bas */
+  .kw-gif{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 50%}
+  /* les deux iPhones côte à côte : celui de droite descend plus bas, comme posé en décalé */
+  .kw-duo{display:flex;justify-content:center;align-items:flex-start;gap:clamp(6px,1vw,16px)}
+  .kw-duo .kw-phone{flex:0 0 auto;height:min(78vh,720px);margin:0}
+  .kw-duo .kw-gifphone{margin-top:clamp(50px,11vh,120px)}
+  /* la bande des dark posts remonte : moins d'espace sous les iPhones */
+  #backtokawa .intro{padding-bottom:0}
+  #backtokawa .reel{padding-top:clamp(24px,4vw,48px)}
+  @media (max-width:900px){ .kw-duo .kw-phone{height:auto;width:calc((100vw - 2*var(--gut) - 6px) / 2)} .kw-duo .kw-gifphone{margin-top:10vh} }
+  @media (prefers-reduced-motion:reduce){ .kw-track{transition:none} }
+  /* Monoprix : l'affiche 120 × 160 dans un caisson lumineux de vitrine */
+  .lightbox-wrap{display:flex;flex-direction:column;align-items:center;gap:14px}
+  .lightbox{position:relative;display:block;height:min(74vh,700px);max-width:100%;padding:2.4%;border-radius:6px;cursor:zoom-in;
+       background:linear-gradient(145deg,#4a4c51 0%,#1d1e21 30%,#121315 60%,#3a3c41 100%);
+       box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 0 70px rgba(255,236,200,.16),0 50px 80px -30px rgba(0,0,0,.9)}
+  .lightbox img{display:block;width:100%;height:100%;object-fit:cover;border-radius:2px;filter:brightness(1.04);
+       box-shadow:0 0 0 1px rgba(0,0,0,.6),inset 0 0 0 1px #000}
+  /* verre : reflet en diagonale + halo du rétroéclairage sur les bords */
+  .lb-glass{position:absolute;inset:2.4%;border-radius:2px;pointer-events:none;
+       background:linear-gradient(115deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,.06) 24%,rgba(255,255,255,0) 40%,rgba(255,255,255,0) 78%,rgba(255,255,255,.08) 100%);
+       box-shadow:inset 0 0 40px rgba(255,248,230,.18)}
+  .lightbox:hover img{filter:brightness(1.1)}
+  .lb-cap{text-align:center}
+  /* Monoprix : les A3 encadrées sur un mur clair, inclinaison 3D au survol */
+  .a3wall{padding:clamp(50px,9vh,110px) var(--gut) 0}
+  .a3-head{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+  .a3-head h4{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.2vw,52px);line-height:1}
+  .a3-stage{display:flex;justify-content:center;align-items:center;gap:clamp(24px,6vw,110px);padding:clamp(40px,8vh,90px) 4vw;border-radius:6px;
+       background:radial-gradient(ellipse at 30% 0%,#fbf6ef 0%,#ece3d6 55%,#d9cdbd 100%);perspective:1400px}
+  .a3{position:relative;display:block;width:clamp(130px,22vw,330px);aspect-ratio:1696/2400;cursor:zoom-in;transform-style:preserve-3d;
+       transition:transform .6s cubic-bezier(.22,1,.36,1)}
+  .a3-0{transform:rotate(-1.5deg)} .a3-1{transform:rotate(1.2deg)}
+  .a3-frame{position:absolute;inset:0;padding:3.5%;background:#fff;border-radius:2px;
+       box-shadow:0 0 0 clamp(4px,.45vw,7px) #1b1b1b,0 30px 45px -18px rgba(60,40,20,.55),0 10px 16px -8px rgba(60,40,20,.35)}
+  .a3-frame img{display:block;width:100%;height:100%;object-fit:cover}
+  .a3-sheen{position:absolute;inset:0;pointer-events:none;background:linear-gradient(var(--sa,115deg),rgba(255,255,255,.28) 0%,rgba(255,255,255,0) 35%);opacity:.6;transition:opacity .4s}
+  @media (max-width:700px){ .a3-stage{gap:16px;padding:30px 12px} .lightbox{height:auto;width:78%} }
+
+  /* grand visuel pleine largeur */
+  .wide-shot{padding:clamp(20px,4vh,48px) var(--gut) 0}
+  .wide-shot button{position:relative;display:block;width:100%;max-height:92vh;overflow:hidden;border-radius:6px;cursor:zoom-in;background:#111}
+  .wide-shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.22,1,.36,1)}
+  .wide-shot button:hover img{transform:scale(1.02)}
+  /* iPad Pro 11" en paysage (écran 1210 × 834) : le site interactif tourne en direct dedans */
+  .ipad-block{padding:clamp(30px,6vh,70px) var(--gut) clamp(10px,2vh,24px)}
+  .ipad-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;width:min(100%,760px,calc(62vh * 1.45));margin:0 auto 16px}
+  .ipad{position:relative;width:min(100%,760px,calc(62vh * 1.45));margin:0 auto;perspective:2000px}
+  /* tranche en aluminium */
+  .ipad-body{position:relative;padding:.55%;border-radius:4.4% / 6.3%;transform-origin:50% 100%;will-change:transform;
+       background:linear-gradient(135deg,#d9dce0 0%,#8f939a 22%,#5d6168 50%,#8f939a 78%,#d0d3d8 100%);
+       box-shadow:0 50px 80px -30px rgba(0,0,0,.85),0 22px 34px -16px rgba(0,0,0,.6)}
+  /* verre noir : bordures fines et régulières */
+  .ipad-glass{position:relative;padding:3.1%;border-radius:4% / 5.8%;background:#050506;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+  .ipad-cam{position:absolute;top:1.25%;left:50%;width:.9%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+       background:radial-gradient(circle at 40% 40%,#2b3a4f,#0a0e14 60%);box-shadow:0 0 0 1px #000;margin-top:1.3%}
+  .ipad-screen{position:relative;width:100%;aspect-ratio:1210/834;overflow:hidden;border-radius:2% / 2.9%;background:#111}
+  .ipad-screen > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  /* écrans de la maquette qui s'enchaînent, avec le « doigt » qui touche avant chaque changement */
+  /* vidéo du prototype : affichée en entier sur le fond noir du site (format un peu plus large que l'écran) */
+  .ipad-video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#0f0f0f}
+  .ipad-screen > img.shot{opacity:0;transition:opacity .9s ease;object-fit:contain;background:#0f0f0f}
+  .ipad-screen > img.shot.on{opacity:1}
+  .ipad-tap{position:absolute;width:5.5%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%) scale(.4);opacity:0;pointer-events:none;z-index:2;
+       background:radial-gradient(circle,rgba(255,255,255,.55) 0%,rgba(255,255,255,.25) 55%,rgba(255,255,255,0) 72%);box-shadow:0 0 0 1px rgba(255,255,255,.35)}
+  .ipad-tap.go{animation:ipadTap .7s ease-out}
+  @keyframes ipadTap{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}30%{opacity:1;transform:translate(-50%,-50%) scale(.9)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.5)}}
+  .ipad-screen iframe{position:absolute;left:0;top:0;width:1210px;height:834px;border:0;transform-origin:0 0;background:#000}
+  /* reflet du verre, laisse passer les clics */
+  .ipad-glass::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+       background:linear-gradient(120deg,rgba(255,255,255,.09) 0%,rgba(255,255,255,0) 30%,rgba(255,255,255,0) 75%,rgba(255,255,255,.04) 100%)}
+  /* bouton du haut et volumes, sur la tranche supérieure */
+  .ipad-btn{position:absolute;top:-2px;height:3px;border-radius:2px 2px 0 0;background:linear-gradient(#c3c6cb,#6d7178)}
+  .ipad-btn.top{left:8%;width:7%} .ipad-btn.v1{right:10%;width:5%} .ipad-btn.v2{right:16.5%;width:5%}
+
+  /* ── Fin ────────────────────────────────────────────── */
+  .end{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:110px var(--gut) var(--gut);overflow:hidden}
+  .end h2{font-family:var(--serif);font-weight:400;font-size:clamp(64px,13vw,230px);line-height:.85;text-align:center;filter:brightness(2) saturate(1.1);margin:3vh 0 6vh;text-transform:uppercase;letter-spacing:-.01em}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .talk{width:100%;max-width:780px;margin:0 auto 10vh;display:grid;gap:14px}
+  .talk-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .fld{display:block}
+  .fld input,.fld textarea{width:100%;background:transparent;border:1px solid rgba(238,233,221,.3);border-radius:99px;padding:16px 24px;
+           color:var(--cream);font:inherit;font-size:15px;transition:border-color .3s,background .3s}
+  .fld textarea{border-radius:26px;resize:vertical;min-height:150px;line-height:1.5}
+  .fld input::placeholder,.fld textarea::placeholder{color:rgba(238,233,221,.45)}
+  .fld input:hover,.fld textarea:hover{border-color:rgba(238,233,221,.55)}
+  .fld input:focus,.fld textarea:focus{outline:none;border-color:var(--cream);background:rgba(238,233,221,.04)}
+  .fld.bad input,.fld.bad textarea{border-color:#ff8b8b}
+  .chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:4px 6px}
+  .chip{border:1px solid rgba(238,233,221,.3);border-radius:99px;padding:9px 16px;font-size:13px;color:var(--muted);transition:all .3s}
+  .chip:hover{border-color:var(--cream);color:var(--cream)}
+  .chip.on{background:#B9CFD7;border-color:#B9CFD7;color:#000}
+  .talk-err{min-height:1em;font-size:13px;color:#ff8b8b;padding:0 24px}
+  .send{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:19px 24px;border-radius:99px;background:#000;color:var(--cream);border:1px solid rgba(238,233,221,.55);
+        font-size:13px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;transition:background .4s,border-color .4s,color .4s,transform .3s}
+  .send span{transition:transform .3s}
+  .send:hover{background:linear-gradient(rgba(0,0,0,.15),rgba(0,0,0,.15)),var(--tex) center 60%/cover;border-color:#9DB7C1;color:#fff}
+  .send:hover span{transform:translateX(5px)}
+  .send:active{transform:scale(.99)}
+  .talk-note{text-align:center;opacity:.8}
+  .pill-mini{margin-left:8px;border:1px solid rgba(157,183,193,.35);border-radius:99px;padding:3px 10px;font-size:11px;color:#9DB7C1;vertical-align:1px;transition:all .3s}
+  .pill-mini:hover{border-color:#9DB7C1;background:rgba(157,183,193,.12)}
+  .btn{border:1px solid rgba(238,233,221,.4);border-radius:99px;padding:10px 18px;font-size:13px;transition:background .3s,color .3s,border-color .3s}
+  .btn:hover{background:var(--cream);color:#000;border-color:var(--cream)}
+  .end-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:end;border-top:1px solid var(--line);padding-top:18px;font-size:15px}
+  .end-grid .meta{margin-bottom:6px}
+  .end-grid > :nth-child(2){text-align:center}
+  .end-grid > :nth-child(3){text-align:right}
+  .ul{background-image:linear-gradient(currentColor,currentColor);background-size:0 1px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .4s}
+  .ul:hover{background-size:100% 1px}
+
+  /* ── Mode book (visionneuse plein écran) ────────────── */
+  .viewer{position:fixed;inset:0;z-index:60;background:#000;display:none;flex-direction:column}
+  .viewer.open{display:flex}
+  .v-top{display:flex;justify-content:space-between;align-items:center;padding:14px var(--gut)}
+  .v-stage{flex:1;position:relative;display:grid;place-items:center;min-height:0;padding:0 clamp(52px,6vw,90px)}
+  .v-frame{position:relative;width:min(100%,calc((100svh - 150px)*1.932));aspect-ratio:1920/994;overflow:hidden;border-radius:3px}
+  .v-frame img{position:absolute;left:0;bottom:0;width:100%;user-select:none;-webkit-user-drag:none}
+  .v-frame.free{width:auto;aspect-ratio:auto;overflow:visible;display:grid;place-items:center;height:100%}
+  .v-frame.free img{position:static;width:auto;height:auto;max-width:100%;max-height:calc(100svh - 150px);border-radius:3px}
+  .v-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid rgba(238,233,221,.35);display:grid;place-items:center;font-size:18px;transition:background .3s,color .3s}
+  .v-nav:hover{background:var(--cream);color:#000}
+  .v-prev{left:clamp(6px,1.5vw,24px)} .v-next{right:clamp(6px,1.5vw,24px)}
+  .v-close{border:1px solid rgba(238,233,221,.35);border-radius:99px;padding:6px 14px}
+  .v-close:hover{background:var(--cream);color:#000}
+  .v-thumbs{display:flex;gap:6px;overflow-x:auto;padding:12px var(--gut) 16px;scrollbar-width:none}
+  .v-thumbs::-webkit-scrollbar{display:none}
+  .v-thumbs button{flex:0 0 auto;width:86px;aspect-ratio:1920/994;border-radius:2px;overflow:hidden;opacity:.4;transition:opacity .3s;outline-offset:2px}
+  .v-thumbs button.on{opacity:1;outline:1px solid var(--cream)}
+  .v-thumbs button:hover{opacity:.85}
+  .v-thumbs img{width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+  body.lock{overflow:hidden}
+
+  /* ── Mobile ─────────────────────────────────────────── */
+  @media (max-width:900px){
+    .bar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+    .bar > :first-child{justify-self:start}
+    .bar > :last-child{justify-self:end}
+    .tear{height:auto;width:78%;scale:1}
+    .bar > .hide-m{display:none}
+    .bar .logo-link{justify-self:center}
+    .cover-sub{top:30%;flex-direction:column;align-items:flex-start}
+    .toc-cols{display:none}
+    .toc-row{grid-template-columns:44px minmax(0,1fr) 24px;gap:12px}
+    .toc-row .tags{grid-column:2/3;grid-row:2}
+    .toc-row .yr{display:none}
+    .peek{display:none}
+    .intro{grid-template-columns:1fr}
+    .houses{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .palette{flex-direction:column;height:auto}
+    .sw{min-height:120px}
+    .sw:hover{flex:1}
+    .page{height:auto;width:86vw}
+    .page.free{width:auto;height:58vh}
+    .reel-head{flex-direction:column;align-items:flex-start}
+    .reel-ctrl .meta{display:none}
+    .about{grid-template-columns:1fr}
+    .about-photo{position:relative;top:auto;max-width:440px;height:auto;min-height:0;aspect-ratio:2690/3267}
+    .cv,.cv-wide ul{grid-template-columns:1fr}
+    .site-head{grid-template-columns:1fr}
+    .lid{width:94%}
+    .talk-row{grid-template-columns:1fr}
+    .end-grid{grid-template-columns:1fr;text-align:left}
+    .end-grid > *{text-align:left!important}
+    .v-stage{padding:0 8px}
+    .v-nav{top:auto;bottom:8px;transform:none}
+  }
+  @media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} .rv{opacity:1;transform:none} }
+</style>
+</head>
+<body>
+
+<!-- ═════════ BANDEAU ═════════ -->
+<div class="bar-fade" aria-hidden="true"></div>
+<header class="bar">
+  <a href="#top" class="meta">Ambre Patouet</a>
+  <a href="#apropos" class="meta hide-m">À propos</a>
+  <a href="#top" class="logo-link" aria-label="Retour en haut"><svg class="logo aster" viewBox="-50 -50 100 100" aria-hidden="true"><polygon fill="#9DB7C1" points="0.00,-48.00 11.17,-15.37 45.65,-14.83 18.07,5.87 28.21,38.83 0.00,19.00 -28.21,38.83 -18.07,5.87 -45.65,-14.83 -11.17,-15.37"/></svg></a>
+  <a href="#contact" class="meta hide-m">Contact</a>
+  <span class="meta hide-m">2026</span>
+  <button class="book-btn meta" type="button" data-all>Tous les projets <span aria-hidden="true">↗</span></button>
+</header>
+
+<!-- ═════════ COUVERTURE ═════════ -->
+<section class="cover" id="top">
+  <div class="cover-sub">
+    <div class="scroll-hint meta"><i></i></div>
+  </div>
+  <h1 id="coverTitle" aria-label="Portfolio"></h1>
+</section>
+
+<!-- ═════════ SOMMAIRE ═════════ -->
+<section class="toc" id="sommaire">
+  <div class="toc-head">
+    <div><h2 class="tex-text rv">Sommaire</h2></div>
+    <div class="cats rv" id="tocCats" role="toolbar" aria-label="Filtrer par catégorie"></div>
+  </div>
+  <div class="toc-cols meta"><span>N°</span><span>Projet</span><span>Catégories</span><span>Année</span><span></span></div>
+  <ul class="toc-list rv" id="tocList"></ul>
+  <div class="toc-foot"><button class="btn" type="button" data-all>Voir tous les projets en grille ↗</button></div>
+</section>
+<div class="peek" id="peek"><img alt="" id="peekImg"></div>
+
+<!-- ═════════ TOUS LES PROJETS (grille) ═════════ -->
+<div class="all" id="allView" role="dialog" aria-modal="true" aria-label="Tous les projets">
+  <div class="all-top">
+    <h2>Tous les projets <small id="allCount"></small></h2>
+    <div class="cats" id="allCats" role="toolbar" aria-label="Filtrer par catégorie"></div>
+    <button class="btn" id="allClose" type="button">Fermer ✕</button>
+  </div>
+  <div class="all-grid" id="allGrid"></div>
+</div>
+
+<!-- ═════════ PROJETS (générés) ═════════ -->
+<main id="projects"></main>
+
+<!-- ═════════ À PROPOS / CV ═════════ -->
+<section class="about" id="apropos">
+  <figure class="about-photo rv">
+    <img src="assets/portrait-hd.jpg" alt="Portrait d'Ambre Patouet" loading="lazy" decoding="async">
+  </figure>
+  <div class="about-txt">
+    <p class="meta rv">À propos</p>
+    <h2 class="tex-text rv">Ambre Patouet</h2>
+    <p class="about-lead serif rv">Directrice artistique &amp; designer graphique, diplômée d'un Master en direction artistique. Trois ans d'expérience en agence, avec une approche polyvalente mêlant conception de campagnes publicitaires, identité visuelle, édition et création digitale.</p>
+
+    <div class="cv rv">
+      <div class="cv-block cv-wide">
+        <h3 class="meta">Expériences</h3>
+        <ul>
+          <li class="xp"><em>2025 · 2026</em><div><b>Altavia Disko</b><span>Alternance · Agence de publicité, Saint-Ouen-sur-Seine</span>
+              <p>Conception de campagnes publicitaires et création de supports print et digitaux pour MG Motor, Monoprix, Renault Group et Biocoop.</p></div></li>
+          <li class="xp"><em>2024 · 2025</em><div><b>AppASO</b><span>Alternance · Agence de publicité digitale, Paris</span><span>DA junior</span>
+              <p>Création de contenus pour les réseaux sociaux et promotion d'applications mobiles. Réalisation de fiches App Store et Play Store, de visuels, de vidéos promotionnelles et de contenus en motion design pour Sézane, Showroomprivé, Crédit Mutuel, NRJ et La Redoute.</p></div></li>
+          <li class="xp"><em>2023 · 2024</em><div><b>Prestadis · Groupe Auchan</b><span>Alternance · Graphiste &amp; Community Manager, Angers</span>
+              <p>Création de supports de communication print et digitaux (affiches, flyers, vidéos). Création de contenus pour les réseaux sociaux, shootings photo, tournages, montage vidéo et participation à l'organisation d'événements internes.</p></div></li>
+          <li class="xp"><em>2023</em><div><b>Rediz Agence Design</b><span>Stage · Le Mans</span>
+              <p>Création d'identités visuelles, de logos, d'affiches et de chartes graphiques. Déclinaison de supports de communication.</p></div></li>
+          <li class="xp"><em>2022</em><div><b>Rediz Agence Design</b><span>Stage · Le Mans</span>
+              <p>Création d'identités visuelles, de logos, d'affiches et de chartes graphiques.</p></div></li>
+          <li class="xp"><em>2021</em><div><b>Le Pilier Rouge</b><span>Stage · Le Mans</span>
+              <p>Mise en page, traitement d'images et conception de supports en design éditorial.</p></div></li>
+          <li class="xp"><em>2020</em><div><b>R&amp;L Graphic Design</b><span>Stage · Le Mans</span>
+              <p>Création d'affiches, de logos et montage vidéo.</p></div></li>
+        </ul>
+      </div>
+      <div class="cv-block">
+        <h3 class="meta">Formation</h3>
+        <ul>
+          <li><b>Master Direction artistique</b><span>École de Condé, Paris, 2024 · 2026</span></li>
+          <li><b>Bachelor Design graphique</b><span>EEGP, Angers, 2021 · 2024</span></li>
+        </ul>
+      </div>
+      <div class="cv-block">
+        <h3 class="meta">Outils</h3>
+        <div class="pills"><span>InDesign</span><span>Photoshop</span><span>Illustrator</span><span>After Effects</span><span>Premiere Pro</span><span>Figma</span><span>IA générative</span></div>
+      </div>
+      <div class="cv-block">
+        <h3 class="meta">Langues</h3>
+        <ul><li><b>Français</b><span>Langue maternelle</span></li><li><b>Anglais</b><span>B1</span></li><li><b>Espagnol</b><span>A1</span></li></ul>
+      </div>
+      <div class="cv-block">
+        <h3 class="meta">Disponibilité</h3>
+        <ul><li><b>Disponible immédiatement</b><span>Poste de directrice artistique ou designer graphique<br>Paris et Île-de-France</span></li></ul>
+      </div>
+    </div>
+    <a class="send about-cta rv" href="#contact">Me contacter <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<!-- ═════════ CONTACT (recruteurs) ═════════ -->
+<section class="end" id="contact">
+  <p class="meta rv" style="text-align:center">Contact · disponible immédiatement</p>
+  <h2 class="tex-text rv">Let's talk</h2>
+
+  <form class="talk rv" id="talkForm" novalidate>
+    <div class="talk-row">
+      <label class="fld"><span class="sr">Votre nom</span><input name="nom" type="text" placeholder="Votre nom" autocomplete="name" required></label>
+      <label class="fld"><span class="sr">Votre e-mail</span><input name="email" type="email" placeholder="Votre e-mail" autocomplete="email" required></label>
+    </div>
+    <label class="fld"><span class="sr">Entreprise ou agence</span><input name="entreprise" type="text" placeholder="Entreprise / agence" autocomplete="organization"></label>
+    <div class="chips" role="group" aria-label="Objet">
+      <span class="meta">Objet :</span>
+      <button type="button" class="chip on" data-v="Poste en CDI / CDD">Poste</button>
+      <button type="button" class="chip" data-v="Mission freelance">Freelance</button>
+      <button type="button" class="chip" data-v="Entretien">Entretien</button>
+      <button type="button" class="chip" data-v="Autre">Autre</button>
+    </div>
+    <label class="fld"><span class="sr">Votre message</span><textarea name="message" rows="5" placeholder="Parlez-moi du poste ou du projet…" required></textarea></label>
+    <input name="_honey" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+    <p class="talk-err" id="talkErr" role="alert"></p>
+    <button class="send" type="submit">Envoyer le message <span aria-hidden="true">→</span></button>
+    <p class="talk-note meta" id="talkNote" role="status" aria-live="polite">Le message m’arrive directement par e-mail.</p>
+  </form>
+
+  <div class="end-grid">
+    <div><p class="meta">E-mail</p><a class="ul" href="mailto:ambre1308@icloud.com">ambre1308@icloud.com</a> <button class="pill-mini" id="copyMail" type="button">Copier</button></div>
+    <div><p class="meta">Téléphone</p><a class="ul" href="tel:+33767925709">07 67 92 57 09</a></div>
+    <div><p class="meta">Localisation</p><span>Paris, France</span></div>
+  </div>
+</section>
+
+<!-- ═════════ VISIONNEUSE « MODE BOOK » ═════════ -->
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Book en plein écran">
+  <div class="v-top">
+    <span class="meta" id="vLabel"></span>
+    <span class="meta" id="vCount"></span>
+    <button class="v-close meta" id="vClose">Fermer ✕</button>
+  </div>
+  <div class="v-stage" id="vStage">
+    <button class="v-nav v-prev" id="vPrev" aria-label="Page précédente">←</button>
+    <div class="v-frame"><img id="vImg" alt=""></div>
+    <button class="v-nav v-next" id="vNext" aria-label="Page suivante">→</button>
+  </div>
+  <div class="v-thumbs" id="vThumbs"></div>
+</div>
+
+<script src="assets/gsap.min.js"></script>
+<script src="assets/ScrollTrigger.min.js"></script>
+<script>
+/* ════════════════ Contenu du book ════════════════ */
+const pg = n => `assets/book/p${String(n).padStart(2,'0')}.jpg`;
+const range = (a,b) => Array.from({length:b-a+1},(_,i)=>a+i);
+const TOTAL = 33;
+const pad2 = n => String(n).padStart(2,"0");
+// Catégories du sommaire (ordre d'affichage). Seules celles qui contiennent au moins un projet apparaissent.
+const CATEGORIES = ["Identité visuelle","Branding","Édition","Campagne publicitaire","Social media","Digital"];
+
+const STAR = '<svg class="mini-star" viewBox="-50 -50 100 100" aria-hidden="true"><polygon fill="currentColor" points="0.0,-48.0 11.2,-15.4 45.7,-14.8 18.1,5.9 28.2,38.8 0.0,19.0 -28.2,38.8 -18.1,5.9 -45.7,-14.8 -11.2,-15.4"/></svg>';
+const STAR_O = '<svg viewBox="-50 -50 100 100"><polygon fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round" points="0.0,-44.0 10.6,-14.6 41.8,-13.6 17.1,5.6 25.9,35.6 0.0,18.0 -25.9,35.6 -17.1,5.6 -41.8,-13.6 -10.6,-14.6"/></svg>';
+const PROJECTS = [
+  { id:'maison-mere', n:1, name:'Maison Mère', type:'Identité visuelle', cats:['Identité visuelle','Branding'], year:'2025', chapter:3,
+    title:['Maison','Mère'],
+    facts:[['Projet','Label communautaire'],['Réalisation','Identité visuelle, charte graphique'],['Année','2025']],
+    desc:"Plus qu'un label, un refuge. Maison Mère réunit des créateur·ices indépendant·es (mode, design, graphisme, écriture, artisanat, photographie) dans un lieu sans hiérarchie, où la transmission se fait d'égal à égal. Le projet s'organise en six « Maisons » : du Trait, de la Matière, de la Lumière, du Verbe, du Virtuel et du Lien. J'en ai conçu l'identité visuelle et la charte graphique : un système commun dans lequel chaque Maison trouve sa propre voix.",
+    intro:{page:4, w:1175}, pages:[5,...range(7,13)], peek:13, hover:12, extra:'houses' },
+  { id:'vestiges-voles', n:2, name:'Vestiges Volés', type:'Design interactif', cats:['Digital','Identité visuelle'], year:'2026', chapter:14,
+    title:['Vestiges','Volés'],
+    facts:[['Projet','Site internet'],['Réalisation','DA, interface, identité'],['Année','2026']],
+    desc:"Les fragments du silence. Une exposition immersive où la typographie devient matière vivante : chaque mot est le vestige d'un objet perdu. Sur un site interactif, le visiteur relie des fragments typographiques flottants pour recomposer l'histoire d'un objet volé (vase, masque, sculpture), les vides étant comblés par des extraits textuels. La fragmentation guide tout le projet, graphiquement (typographies disloquées, logo brisé) et conceptuellement (perte et reconstruction). Le visiteur devient ainsi acteur de mémoire, archéologue du langage.",
+    intro:{page:15, w:1040}, pages:[17,18,20,{photo:0}], peek:20, hover:21, extra:'fragment',
+    // mockup iPad en haute définition, dans les visuels (remplace la page 21, qui le contenait déjà)
+    photos:[['assets/vv/mockup-ipad.jpg',2400,1792]],
+    // À FAIRE : quand le site sera en ligne, remplacer ipadShots par son adresse : ipad:'https://…'
+    // en attendant, les écrans de la maquette défilent dans l'iPad ; tap = où le « doigt » appuie avant l'écran suivant (en % de l'écran)
+    // vidéo du prototype Figma (accélérée) ; les écrans ci-dessous ne servent plus que de secours si la vidéo est retirée
+    // 1080p HEVC (nette et plus légère, Safari/Chrome sur Apple) puis 1080p H.264 en secours pour les autres navigateurs
+    ipadVideo:[{src:'assets/vv/video/prototype-1080.mp4', type:'video/mp4'},
+               {src:'assets/vv/video/prototype-720.mp4',  type:'video/mp4'}],
+    ipadSpeed:1.75, ipadPoster:'assets/vv/ecrans/ecran-2.jpg',
+    ipadShots:[
+      {src:'assets/vv/ecrans/ecran-1.jpg', tap:[50,70]},   // ouverture → « Explorer »
+      {src:'assets/vv/ecrans/ecran-2.jpg', tap:[49,52]},   // accueil → le casque
+      {src:'assets/vv/ecrans/ecran-3.jpg', tap:[96,95]},   // Histoire → flèche
+      {src:'assets/vv/ecrans/ecran-4.jpg', tap:[96,95]},   // Matériau & forme → flèche
+      {src:'assets/vv/ecrans/ecran-5.jpg', tap:[96,95]},   // Vol & disparition → flèche
+      {src:'assets/vv/ecrans/ecran-6.jpg', tap:[78,8]},    // Points clés → menu « Pendentif »
+      {src:'assets/vv/ecrans/ecran-7.jpg', tap:[96,95]},   // Histoire (pendentif) → flèche
+      {src:'assets/vv/ecrans/ecran-8.jpg', tap:[50,6]}     // Matériau (statue) → logo, retour à l'ouverture
+    ] },
+  { id:'antidote', n:3, name:'Antidote', type:'Branding', cats:['Branding'], year:'2024', chapter:22,
+    title:['Antidote'],
+    facts:[['Projet','Hôtel de nuit'],['Réalisation','Branding, identité visuelle'],['Année','2024']],
+    desc:"Antidote est un hôtel pensé pour les lendemains de soirées agitées, offrant un cadre doux et sécurisant pour se reposer après minuit. À l'arrivée, un kit de survie nocturne (brosse à dents, démaquillant, skincare) et un pyjama unisexe sont fournis. Une restauration 24h/24 et un bar à cocktails sans alcool prolongent l'expérience sans les lendemains difficiles. Cerise sur le gâteau : des messages prérédigés permettent de justifier son absence au travail sans effort.",
+    intro:{page:23, w:904}, pile:true, pages:[{photo:1},{photo:2},24,28,29,{photo:0},30,31,33], peek:28,
+    // image au survol dans le sommaire : la façade de l'hôtel
+    hover:'assets/antidote/facade.jpg',
+    photos:[['assets/antidote/affiche-metro.jpg',2000,1556],['assets/antidote/facade.jpg',2000,1125],['assets/antidote/lobby.jpg',1344,768]], extra:'palette',
+    kits:[{src:'assets/antidote/kit-bleu.png',  name:"Tipsy mais digne.", aka:"Brosse à dents, démaquillant, crème hydratante + chewing-gums à la menthe", c:'#8fe6dc'},
+          {src:'assets/antidote/kit-rose.png',  name:"T'as dérapé.",      aka:"Brosse à dents, démaquillant, crème hydratante + pansements pour les pieds",            c:'#ff8fd6'},
+          {src:'assets/antidote/kit-rouge.png', name:"Hors service.",     aka:"Brosse à dents, démaquillant, crème hydratante + boisson réhydratante",              c:'#ff2a62'}] },
+  { id:'slow-fashion-map', n:4, name:'Slow Fashion Map', type:'Identité visuelle', cats:['Identité visuelle','Digital'], year:'2026',
+    title:['Slow Fashion','Map'],
+    facts:[['Projet','Guide des boutiques responsables à Paris'],['Réalisation','Naming, identité, carte interactive, édition, campagne'],['Année','2026']],
+    desc:"Slow Fashion Map réunit 30 boutiques parisiennes engagées : seconde main, créateurs indépendants et pièces fabriquées dans le respect de l'environnement. Le projet est né d'un constat personnel : il n'existait aucune solution centralisée pour trouver des alternatives stylées et accessibles à la fast fashion. J'ai donc créé une carte interactive en ligne qui permet de trouver les boutiques près de chez soi, complétée par un guide imprimé arrondissement par arrondissement, un manifeste et une campagne d'affichage à languettes détachables dont les QR codes mènent directement à la carte. J'ai conçu le naming, l'identité visuelle et l'ensemble des supports. Baseline : « Explore the city, shop responsibly ».",
+    tear:true, cover:'assets/sfm/affiche-ticket.jpg', coverPos:'50% 0%', hover:'assets/sfm/carte.jpg', thumb:'assets/sfm/carte.jpg', link:'https://slow-fashion-map.vercel.app', extra:'site',
+    // visuels choisis par Ambre (ordre de la galerie)
+    images:[['assets/sfm/affiche-ticket.jpg',2121,3000],['assets/sfm/v2-mur-ticket.jpg',2000,1523],['assets/sfm/v2-affiche-poteau.jpg',1612,1832],['assets/sfm/v2-manifeste.jpg',1414,2000],['assets/sfm/v2-manifeste-chaise.jpg',1600,2000],
+            ['assets/sfm/v3-guide.jpg',2000,1459],['assets/sfm/v3-guide-ouvert.jpg',2000,1334],['assets/sfm/v3-instagram.jpg',2000,1310]] },
+  { id:'design-espace-public', name:'Design éditorial', type:'Édition', cats:['Édition'], year:'2025',
+    title:['Design','éditorial'],
+    facts:[['Projet','Dossier de recherche Master 1'],['Cadre','Master Direction artistique, École de Condé'],['Réalisation','Recherche, mise en page éditoriale'],['Année','2025']],
+    desc:"Mon dossier de recherche de Master. Je suis partie d'une question simple : comment les marques de mode communiquent-elles dans la rue ? J'ai étudié six cas, de Louis Vuitton × Yayoi Kusama aux vitrines de Noël Dior, en passant par le pop-up Nike × Jacquemus, Pucci au Bar de la Croix Rouge et la façade H&M. J'ai pensé la mise en page comme un magazine : beaucoup de blanc, des images détourées et du texte qui suit les silhouettes.",
+    // à côté du titre : le mockup du dossier ouvert sur le sommaire ; en dessous, les 3 autres mockups
+    cover:'assets/edito/edito-4.jpg', hover:'assets/edito/sommaire.jpg', thumb:'assets/edito/sommaire.jpg', hero:0, reelSkip:[0],
+    // livre qui se feuillette mis de côté (demande d'Ambre) : remettre cette liste dans « flip » pour le réactiver
+    flipOff:['assets/edito/pages/p01-couverture.jpg','assets/edito/pages/p02-introduction.jpg',
+          ...[3,4,5,6,7,8,9,10,11,12,13,14].map(n=>`assets/edito/pages/p${String(n).padStart(2,'0')}.jpg`)],
+    images:[['assets/edito/edito-4.jpg',1400,2000],['assets/edito/edito-1.jpg',2000,1555],['assets/edito/edito-2.jpg',1444,2000],['assets/edito/edito-3.jpg',1444,2000]] },
+  { id:'monoprix', name:'Monoprix', type:'Campagne publicitaire', cats:['Campagne publicitaire'], year:'2026',
+    title:['Monoprix'],
+    facts:[['Client','Monoprix'],['Cadre',"Appel d'offres, alternance"],['Réalisation','Direction artistique, déclinaisons print'],['Année','2026']],
+    desc:"Pendant mon alternance, j'ai travaillé sur un appel d'offres pour Monoprix. Le principe : des mises en scène produits autour d'une petite affiche illustrée, déclinée sur deux temps forts. Au printemps, « Bienvenue dehors » et ses variantes, de la beauté à l'alimentaire. En mai, « Les jours tout en beauté », des affiches en magasin jusqu'au mailing.",
+    // à côté du titre : l'affiche « Les jours tout en beauté » ; en dessous, l'affiche vitrine « Bienvenue dehors », la tête de gondole et les A3 « Teint frais » et « Une bouchée d'air frais »
+    cover:'assets/monoprix/affiche-jours-beaute.jpg', hover:'assets/monoprix/tete-de-gondole.jpg', thumb:'assets/monoprix/tete-de-gondole.jpg', hero:0, reelSkip:[0],
+    images:[['assets/monoprix/affiche-jours-beaute.jpg',1002,1340],['assets/monoprix/rayonnant-dehors.jpg',1799,2400],['assets/monoprix/affiche-bienvenue.jpg',1799,2400],
+            ['assets/monoprix/affiche-alimentaire.jpg',1696,2400],['assets/monoprix/affiche-teint-frais.jpg',1696,2400],
+            ['assets/monoprix/affiche-nouveautes-exclu.jpg',1002,1338],['assets/monoprix/mailing-1.jpg',1772,2481],['assets/monoprix/tete-de-gondole.jpg',2000,1125]] },
+  { id:'sezane', name:'Sézane & Showroomprivé', type:'Fiches App Store', cats:['Digital','Campagne publicitaire','Social media'], year:'2024 · 2025',
+    title:['Sézane &amp;','Showroomprivé'],
+    facts:[['Clients','Sézane · Showroomprivé'],['Cadre','Alternance chez AppASO'],['Format','1920 × 1080'],['Année','2024 · 2025']],
+    desc:"Pendant mon alternance chez AppASO, j'ai conçu les fiches App Store de deux applications de mode : Sézane et Showroomprivé. L'objectif : mettre en avant les fonctionnalités de chaque application, du produit au panier, en passant par les alertes et les ventes privées, tout en respectant la direction artistique de chaque marque. D'un côté l'univers éditorial et solaire de Sézane, ses photos et sa typo ; de l'autre l'énergie de Showroomprivé, ses accroches directes et ses promesses de prix.",
+    cover:'assets/sezane/store-1.jpg', hover:'assets/showroomprive/store-1.jpg', noReel:true, appstore:true,
+    // une fiche App Store par application, chacune dans son iPhone (captures dans l'ordre du carrousel)
+    apps:[
+      {name:'Sézane', icon:'S.', cat:'Mode &amp; accessoires', screens:[1,2,3,4,5,6,7,8,9].map(n=>`assets/sezane/store-${n}.jpg`)},
+      {name:'Showroomprivé', icon:'SP', iconBg:'#e8336d', cat:'Shopping', screens:[1,2,3,4,5,6,7,8,9,10].map(n=>`assets/showroomprive/store-${n}.jpg`)}
+    ],
+    get screens(){ return this.apps.flatMap(a=>a.screens); } },
+  { id:'mg-motor', name:'MG Motor', type:'Campagne publicitaire', cats:['Campagne publicitaire'], year:'2026',
+    title:['MG Motor'],
+    // À COMPLÉTER : rôle et cadre exacts (par Ambre)
+    facts:[['Client','MG Motor France'],['Opération','« Chaque jour 1 MG remboursée »'],['Format','Spot TV 6 s'],['Année','2026']],
+    desc:"Spot TV pour l'opération « Chaque jour 1 MG remboursée » de MG Motor : jusqu'au 31 octobre, une voiture tirée au sort chaque jour dans le réseau. L'idée graphique : une machine à sous dont les rouleaux font défiler les modèles de la gamme.",
+    // à côté du titre : le visuel paysage (images[1]) ; en dessous : la télé et l'iPhone côte à côte
+    cover:'assets/mgmotor/spot-tv.jpg', hero:1,
+    noReel:true,   // pas de bande « Visuels » sous la télé et l'iPhone
+    tvVideo:{src:'assets/mgmotor/spot-tv-720.mp4', poster:'assets/mgmotor/spot-tv.jpg'},
+    phoneVideo:{src:'assets/mgmotor/dashboard-720.mp4', poster:'assets/mgmotor/dashboard.jpg',
+                // images tirées de la vidéo : affichées tant que la vidéo ne tourne pas, pour que l'écran ne soit jamais noir
+                stills:['assets/mgmotor/dashboard.jpg','assets/mgmotor/dashboard-2.jpg','assets/mgmotor/dashboard-3.jpg']},
+    // jeu-2 et jeu-3 (quasi identiques à jeu-1) sont laissés de côté
+    images:[['assets/mgmotor/presse-1.jpg',1736,2400],['assets/mgmotor/jeu-1.jpg',2828,2000],['assets/mgmotor/jeu-4.jpg',2828,2000],['assets/mgmotor/jeu-5.jpg',1414,2000]] },
+  { id:'backtokawa', name:'Back to Kawa', type:'Social media', cats:['Social media'], year:'2026',
+    title:['Back to','Kawa'],
+    facts:[['Client','Kawasaki France'],['Opération','« Back to Kawa », du 1er septembre au 31 octobre 2026'],['Formats','Carrousel Instagram, story, dark posts, bannières animées'],['Année','2026']],
+    desc:"Back to Kawa, c'est l'opération de rentrée de Kawasaki France : deux mois d'offres pour bien démarrer la rentrée, de l'aide accessoires aux remises et aux tarifs spéciaux sur les gammes hybride et électrique. J'ai conçu les visuels social media de l'opération dans un esprit street art : le titre « Kawa » tagué à la bombe, des coulures et des éclaboussures du vert Kawasaki sur les photos de moto. Le tout décliné en carrousel et en story Instagram pour le compte officiel de la marque, en dark posts par modèle et en bannières animées.",
+    cover:'assets/kawasaki/miniature.jpg',
+    // à côté du titre : les captures du post publié sur le compte de Kawasaki France défilent dans l'iPhone fourni (assets/kawasaki/iphone-vide.png).
+    // Seule l'image du post glisse ; l'interface (en-tête, mentions J'aime, légende) est celle de « ui ».
+    // top : où commence l'image du post dans chaque capture (920 × 2000), en pixels ; l'image fait 1150 px de haut (format 4:5)
+    insta:{ui:'assets/kawasaki/insta-2.jpg',
+           slides:[['assets/kawasaki/insta-1.jpg',360],...[2,3,4,5,6].map(n=>[`assets/kawasaki/insta-${n}.jpg`,389])]},
+    // sous le texte : la bannière animée 300 × 600 dans le même iPhone
+    gifPhone:'assets/kawasaki/banniere-300x600-rapide.gif',
+    reelSkip:[0],   // la bande ne montre que les dark posts
+    images:[['assets/kawasaki/mockup-iphone.jpg',806,1596],
+            ...[1,2,3,4,5].map(n=>[`assets/kawasaki/darkpost-${n}.jpg`,1080,1350])] },
+  { id:'festival-caen', name:'Focus', type:'Édition', cats:['Édition'], year:'2023',
+    title:['Focus'],
+    facts:[['Projet','Magazine du Festival international de photographie de Caen'],['Cadre','3e année de design graphique'],['Réalisation','Mise en page éditoriale bilingue sur InDesign'],['Année','2023']],
+    desc:"Un magazine pour le Festival international de photographie de Caen, pensé pour laisser toute la place aux images. Trois photographes, dont Gregory Crewdson et Maroesjka Lavigne, y sont mis en lumière à travers des portfolios et des entretiens. J'ai composé la mise en page autour de grandes photos en pleine page, d'un jaune vif pour les titres et les repères, et d'une lecture bilingue français-anglais qui reste fluide d'une page à l'autre.",
+    // à côté du titre : le magazine qui se feuillette (41 pages du PDF de mise en page) ; en dessous, le mockup et la planche
+    cover:'assets/caen/mockup.jpg', hover:'assets/caen/double-page-crewdson.jpg', thumb:'assets/caen/double-page-crewdson.jpg', hero:0,
+    // version Publuu d'Ambre, mise de côté : Publuu refuse de s'afficher quand le book est ouvert depuis l'ordinateur (file://).
+    // Renommer « publuuOff » en « publuu » pour l'afficher à la place du livre maison.
+    publuuOff:'https://publuu.com/flip-book/1206155/2684397/page/1?embed',
+    // livre maison : se feuillette tout seul, avec des flèches pour tourner les pages à la main
+    flip:Array.from({length:41},(_,i)=>`assets/caen/pages/p${String(i+1).padStart(2,'0')}.jpg`), flipCover:true,
+    images:[['assets/caen/mockup.jpg',2400,1800],['assets/caen/planche.jpg',1856,1172]] },
+];
+// Ordre d'affichage des projets (modifier cette liste pour les réordonner) ; la numérotation suit automatiquement
+// les projets absents de cette liste sont mis de côté : ni affichés, ni comptés
+const ORDER = ['antidote','slow-fashion-map','mg-motor','maison-mere','vestiges-voles','festival-caen','backtokawa','monoprix','design-espace-public','sezane'];
+PROJECTS.splice(0,PROJECTS.length,...PROJECTS.filter(p=>ORDER.includes(p.id)));
+PROJECTS.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id)).forEach((p,i)=>p.n=i+1);
+
+const HOUSES = [
+  {name:'du Verbe',        bg:'#FF9EDA', fg:'#65AFFF'},
+  {name:'du Virtuel',      bg:'#FF752B', fg:'#FFD17F'},
+  {name:'du Lien',         bg:'#80ED99', fg:'#AC97F3'},
+  {name:'du Trait',        bg:'#65AFFF', fg:'#FF9EDA'},
+  {name:'de la Lumière',   bg:'#AC97F3', fg:'#80ED99'},
+  {name:'de la Matière',   bg:'#FFD17F', fg:'#FF752B'},
+];
+
+const MATERIALS = [
+  {name:'Vernie',file:'vernie'}, {name:'Engobe noir',file:'engobe-noir'}, {name:'Électrum',file:'electrum'},
+  {name:'Turquoise',file:'turquoise'}, {name:'Argile',file:'argile'}, {name:'Corail',file:'corail'},
+  {name:'Or',file:'or'}, {name:'Argent',file:'argent'}, {name:'Bronze',file:'bronze'},
+  {name:'Émail',file:'email'}, {name:'Bois',file:'bois'}, {name:'Lapis',file:'lapis'},
+];
+
+const PALETTE = [
+  {name:'Cœur en after',  hex:'#ffa6ea', t:'#111', txt:"Cette teinte évoque la tendresse, la douceur et la délicatesse. Elle est parfaite pour illustrer l'attention portée aux détails et la bienveillance que l'on retrouve dans l'accueil et les soins apportés aux clients."},
+  {name:'Lumière de 6h',   hex:'#fffa94', t:'#111', txt:"Une teinte douce et lumineuse, qui rappelle la lumière chaleureuse d'une veilleuse ou du petit matin. Elle insuffle un sentiment de sécurité et de confort."},
+  {name:'Lipstick minuit', hex:'#ff3369', t:'#111', txt:"Un rouge vibrant et énergique qui incarne l'esprit festif de la soirée. Il apporte une touche dynamique à l'identité tout en restant sophistiqué."},
+  {name:"Sérum d'excuse",  hex:'#b1fcf6', t:'#111', txt:"Ce bleu très pâle, presque mentholé, évoque la fraîcheur, le réconfort, et la sensation de bien-être après une nuit intense. Il soutient le message de régénération et de sérénité."},
+  {name:'Blackout chic',   hex:'#1d1d1b', t:'#ffa6ea', txt:"Un noir profond, élégant et enveloppant. Il structure la palette et apporte de la modernité, tout en évoquant la nuit et son mystère rassurant."},
+];
+
+/* ════════════════ Construction de la page ════════════════ */
+const h = (html) => { const t=document.createElement('template'); t.innerHTML=html.trim(); return t.content.firstElementChild; };
+// versions allégées des images : md (≈960 px, aperçus et vignettes) et xs (≈240 px, miniatures de la visionneuse)
+const sized = (src,s) => src.replace(/^assets\/(book|sfm|mgol|edito|antidote|vv|monoprix|sezane|showroomprive|mgmotor|caen|kawasaki)\//, `assets/$1/${s}/`);
+const coverOf = p => sized(p.cover || pg(p.peek), 'md');
+// miniature de la fenêtre « Tous les projets » : « thumb » si renseigné (même image que le sommaire), sinon la couverture
+const thumbOf = p => p.thumb ? sized(p.thumb, 'md') : coverOf(p);
+// image au survol dans le sommaire : « hover » = un numéro de page du book ou une photo ; sinon la couverture
+const hoverOf = p => p.hover===undefined ? coverOf(p) : sized(typeof p.hover==='number' ? pg(p.hover) : p.hover, 'md');
+// à quel projet appartient une page du book PDF (indépendant de l'ordre d'affichage)
+const pageOwner = n => PROJECTS.filter(p => p.chapter && p.chapter<=n).sort((a,b)=>b.chapter-a.chapter)[0];
+
+// Couverture : lettres séparées pour l'animation
+const coverTitle = document.getElementById('coverTitle');
+coverTitle.innerHTML = [...'PORTFOLIO'].map(c=>`<span class="l" aria-hidden="true">${c}</span>`).join('');
+const coverLetters = [...coverTitle.querySelectorAll('.l')];
+// décale la texture de chaque lettre selon sa position → une seule image continue sur tout le mot
+const alignTexture = ()=> coverLetters.forEach(s=>s.style.setProperty('--ox', s.offsetLeft+'px'));
+alignTexture(); addEventListener('resize', alignTexture);
+document.fonts && document.fonts.ready.then(alignTexture);
+
+// Sommaire : une ligne par projet
+const toc = document.getElementById('tocList');
+PROJECTS.forEach(p=>{
+  toc.appendChild(h(`<li><a class="toc-row" href="#${p.id}" data-peek="${hoverOf(p)}" data-photo="${hoverOf(p).includes('assets/book/')?0:1}" data-cats="${p.cats.join('|')}">
+      <span class="no">${pad2(p.n)}</span>
+      <span class="nm">${p.name}</span>
+      <span class="tags">${p.cats.map(c=>`<span>${c}</span>`).join('')}</span>
+      <span class="yr">${p.year}</span>
+      <span class="go" aria-hidden="true">${STAR_O}</span></a></li>`));
+});
+
+// Projets fictifs (lorem ipsum) pour visualiser le sommaire à 8 projets. Mettre false pour les retirer.
+const SHOW_PLACEHOLDERS = false;
+const PLACEHOLDERS = [
+  {name:'Lorem Ipsum',    cats:['Édition'],                        year:'2026'},
+  {name:'Dolor Sit Amet', cats:['Branding','Identité visuelle'],   year:'2025'},
+  {name:'Consectetur',    cats:['Campagne publicitaire'],          year:'2025'},
+  {name:'Adipiscing Elit',cats:['Digital','Édition'],              year:'2024'},
+];
+if(SHOW_PLACEHOLDERS) PLACEHOLDERS.slice(0,Math.max(0,8-PROJECTS.length)).forEach((p,i)=>{
+  toc.appendChild(h(`<li><a class="toc-row" href="#sommaire" data-cats="${p.cats.join('|')}" aria-disabled="true">
+      <span class="no">${pad2(PROJECTS.length+i+1)}</span>
+      <span class="nm">${p.name}</span>
+      <span class="tags">${p.cats.map(c=>`<span>${c}</span>`).join('')}</span>
+      <span class="yr">${p.year}</span>
+      <span class="go" aria-hidden="true">${STAR_O}</span></a></li>`));
+});
+
+// Sommaire : filtres par catégorie (seules les catégories non vides s'affichent)
+const tocCats = document.getElementById('tocCats'), tocCount = document.getElementById('tocCount');
+const nb = c => c==='Tous' ? PROJECTS.length : PROJECTS.filter(p=>p.cats.includes(c)).length;
+const setCount = c => tocCount && (tocCount.textContent = `${pad2(nb(c))} projet${nb(c)>1?'s':''}${c==='Tous'?'':' · '+c}`);
+['Tous',...CATEGORIES.filter(c=>nb(c)>0)].forEach(c=>{
+  const b=h(`<button class="cat" aria-pressed="${c==='Tous'}">${c}<sup>${nb(c)}</sup></button>`);
+  b.addEventListener('click',()=>{
+    tocCats.querySelectorAll('.cat').forEach(x=>x.setAttribute('aria-pressed', x===b));
+    toc.querySelectorAll('.toc-row').forEach(r=>{
+      const on = c==='Tous' || r.dataset.cats.split('|').includes(c);
+      r.parentElement.hidden = !on;
+      r.classList.remove('show'); if(on){ void r.offsetWidth; r.classList.add('show'); }
+    });
+    setCount(c);
+  });
+  tocCats.appendChild(b);
+});
+setCount('Tous');
+
+// Vue « Tous les projets » : grille de vignettes, mêmes filtres que le sommaire
+(function(){
+  const view=document.getElementById('allView'), grid=document.getElementById('allGrid'),
+        cats=document.getElementById('allCats'), count=document.getElementById('allCount');
+  PROJECTS.forEach(p=>grid.appendChild(h(`<button class="card" type="button" data-id="${p.id}" data-cats="${p.cats.join('|')}">
+      <span class="thumb${p.cover||p.thumb?' fit':''}"><img src="${thumbOf(p)}" alt="${p.name}" loading="lazy"${p.coverPos?` style="object-position:${p.coverPos}"`:''}></span>
+      <span class="row"><span class="no">${pad2(p.n)}</span><span class="nm">${p.name}</span><span class="yr">${p.year}</span></span>
+      <span class="tags">${p.cats.map(c=>`<span>${c}</span>`).join('')}</span></button>`)));
+  const setC=c=>count.textContent=`${pad2(nb(c))} projet${nb(c)>1?'s':''}`;
+  ['Tous',...CATEGORIES.filter(c=>nb(c)>0)].forEach(c=>{
+    const b=h(`<button class="cat" aria-pressed="${c==='Tous'}">${c}<sup>${nb(c)}</sup></button>`);
+    b.addEventListener('click',()=>{
+      cats.querySelectorAll('.cat').forEach(x=>x.setAttribute('aria-pressed',x===b));
+      grid.querySelectorAll('.card').forEach(k=>k.hidden=!(c==='Tous'||k.dataset.cats.split('|').includes(c)));
+      setC(c);
+    });
+    cats.appendChild(b);
+  });
+  setC('Tous');
+  let last=null;
+  const open=()=>{ last=document.activeElement; view.classList.add('open'); document.body.classList.add('lock'); requestAnimationFrame(()=>view.classList.add('show')); document.getElementById('allClose').focus(); };
+  const close=(then)=>{ view.classList.remove('show'); setTimeout(()=>{ view.classList.remove('open'); document.body.classList.remove('lock'); then ? then() : last&&last.focus({preventScroll:true}); },300); };
+  document.querySelectorAll('[data-all]').forEach(b=>b.addEventListener('click',open));
+  document.getElementById('allClose').addEventListener('click',()=>close());
+  addEventListener('keydown',e=>{ if(e.key==='Escape' && view.classList.contains('open')) close(); });
+  grid.addEventListener('click',e=>{ const k=e.target.closest('.card'); if(!k) return;
+    close(()=>document.getElementById(k.dataset.id).scrollIntoView({behavior:'smooth'})); });
+})();
+
+// Projets
+// Mac avec un site en direct dans l'écran (small = version compacte)
+const macHTML = (url, title, small) => `
+        <div class="laptop${small?' sm':''}">
+          <div class="lid">
+            <div class="screen">
+              <iframe data-src="${url}" title="${title}" referrerpolicy="no-referrer" allow="fullscreen"></iframe>
+              <span class="cam-notch" aria-hidden="true"><i></i></span>
+            </div>
+          </div>
+          <div class="base" aria-hidden="true"><span class="scoop"></span></div>
+        </div>`;
+const main = document.getElementById('projects');
+PROJECTS.forEach(p=>{
+  const cropW = p.intro ? p.intro.w : 0;
+  const extra =
+    p.extra==='houses' ? `
+      <div class="houses rv" aria-label="Les six Maisons">${HOUSES.map(x=>`
+        <div class="house" style="--bg:${x.bg};--fg:${x.fg}">
+          <svg viewBox="0 0 100 92" aria-hidden="true"><path d="M50 2 L96 34 L96 90 L4 90 L4 34 Z"/>
+            <text x="50" y="58" text-anchor="middle" font-size="21">Maison</text>
+            <text x="50" y="78" text-anchor="middle" font-size="${x.name.length>9?11.5:14}">${x.name}</text></svg>
+          <span class="cap">Maison ${x.name}</span></div>`).join('')}
+      </div>` :
+    p.extra==='fragment' ? `
+      <div class="fragmented" id="fragTitle" aria-label="Vestiges Volés"></div>
+      <p class="fragmented-sub">Mémoire &amp; disparition</p>
+      <section class="mats">
+        <div class="mats-head"><h4 class="rv">Iconographie des matériaux :</h4></div>
+        <div class="mats-grid" id="matsGrid">${MATERIALS.map(m=>`
+          <figure class="mat" data-src="assets/book/materiaux/${m.file}.png">
+            <div class="mat-icon" role="img" aria-label="${m.name}"></div>
+            <figcaption>${m.name}</figcaption>
+          </figure>`).join('')}
+        </div>
+      </section>` :
+    p.extra==='palette' ? `
+      <div class="palette rv" role="list" aria-label="Palette Antidote">${PALETTE.map(c=>`
+        <button class="sw" role="listitem" style="--c:${c.hex};--t:${c.t}" data-hex="${c.hex}">
+          <span><h4>${c.name}</h4><p>${c.txt}</p></span>
+          <span class="hex">${c.hex}</span></button>`).join('')}
+      </div>` :
+    p.extra==='a3wall' ? `
+      <section class="a3wall" aria-label="Affiches A3 en magasin">
+        <div class="a3-head"><h4 class="rv">Affiches A3 en magasin</h4></div>
+        <div class="a3-stage">${p.walls.map((k,i)=>`
+          <button class="a3 a3-${i}" type="button" data-img="${p.id}:${k}" aria-label="Agrandir l'affiche A3 ${i+1}">
+            <span class="a3-frame"><img src="${sized(p.images[k][0],'md')}" alt="${p.name} — affiche A3 ${i+1}" loading="lazy"><span class="a3-sheen" aria-hidden="true"></span></span>
+          </button>`).join('')}
+        </div>
+      </section>` :
+    p.extra==='site' ? `
+      <section class="site-block">
+        <div class="site-bar">
+          <p class="meta">Le site en ligne</p>
+          <a class="btn site-btn" href="${p.link}" target="_blank" rel="noopener">Voir le site ↗</a>
+        </div>
+        ${macHTML(p.link, 'Site '+p.name)}
+      </section>` : '';
+  // version interactive d'un projet dans un Mac plus petit (ex. Vestiges Volés) : renseigner « demo » dans les données du projet
+  const demo = p.demo ? `
+      <section class="site-block demo-block">
+        <div class="site-bar sm">
+          <p class="meta">L'expérience interactive</p>
+          <a class="btn site-btn" href="${p.demo}" target="_blank" rel="noopener">Ouvrir en grand ↗</a>
+        </div>
+        ${macHTML(p.demo, 'Expérience interactive '+p.name, true)}
+      </section>` : '';
+  // iPhone fourni (assets/kawasaki/iphone-vide.png) : on pose l'écran par-dessus, puis l'encoche d'origine (avec la caméra) par-dessus l'écran
+  const kwStatus = time => `<span class="kw-status" aria-hidden="true"><b>${time}</b><span class="kw-ico">
+              <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+              <svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0zM3.4 6.8a6.5 6.5 0 0 1 9.2 0l-1.5 1.5a4.4 4.4 0 0 0-6.2 0zM1 4.4a9.9 9.9 0 0 1 14 0l-1.5 1.5a7.8 7.8 0 0 0-11 0z"/></svg>
+              <svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="17" height="8" rx="2"/><rect x="24.6" y="4" width="1.8" height="4" rx=".9" opacity=".5"/></svg>
+            </span></span>`;
+  const kwPhone = (cls, screen) => `
+        <div class="kw-phone ${cls}">
+          <img class="kw-frame" src="assets/kawasaki/iphone-vide.png" alt="" aria-hidden="true">
+          <div class="kw-screen">${screen}
+            <span class="kw-home" aria-hidden="true"></span>
+            <span class="kw-glass" aria-hidden="true"></span>
+          </div>
+          <img class="kw-island" src="assets/kawasaki/iphone-vide.png" alt="" aria-hidden="true">
+        </div>`;
+  // à côté du texte, deux iPhones : à gauche le post Instagram qui défile, à droite (plus bas) la bannière animée en plein écran
+  const insta = p.insta ? `
+      <div class="kw-duo rv">${kwPhone('kw-insta', `
+            <img class="kw-ui" src="${p.insta.ui}" alt="" aria-hidden="true">
+            ${kwStatus('16:36')}
+            <div class="kw-band"><div class="kw-track">${p.insta.slides.map(([src,top],k)=>`
+              <span class="kw-slide"><img src="${src}" style="top:${(-top/1150*100).toFixed(3)}%" alt="${p.name} — carrousel Instagram, visuel ${k+1} sur ${p.insta.slides.length}" loading="eager" decoding="async" draggable="false"></span>`).join('')}
+            </div></div>
+            <span class="kw-dots" aria-hidden="true">${p.insta.slides.map((_,k)=>`<i class="${k?'':'on'}"></i>`).join('')}</span>`)}${p.gifPhone ? kwPhone('kw-gifphone', `
+            <img class="kw-gif" src="${p.gifPhone}" width="300" height="600" alt="${p.name} — bannière animée 300 × 600" loading="eager" decoding="async">`) : ''}
+      </div>` : '';
+
+  main.appendChild(h(`<article id="${p.id}" data-project="${p.n}">
+    <section class="chapter">
+      <div class="bg"></div>
+      <div class="chapter-title">
+        <h2>${p.title.map(t=>`<span class="ln"><span>${t}</span></span>`).join('')}</h2>
+        <p class="chap-cats meta">${[...p.cats,p.year].join(STAR)}</p>
+      </div>
+    </section>
+
+    <section class="intro">
+      <div>
+        <p class="kicker meta rv">${pad2(p.n)}<svg class="mini-star" viewBox="-50 -50 100 100" aria-hidden="true"><polygon fill="currentColor" points="0.0,-48.0 11.2,-15.4 45.7,-14.8 18.1,5.9 28.2,38.8 0.0,19.0 -28.2,38.8 -18.1,5.9 -45.7,-14.8 -11.2,-15.4"/></svg>${p.type}</p>
+        <h3 class="rv">${p.title.join('<br>')}</h3>
+        <p class="desc rv">${p.desc}</p>
+        <div class="facts rv">${p.facts.map(([k,v])=>`<div><span class="meta">${k}</span><b>${v}</b></div>`).join('')}</div>
+      </div>
+      ${p.insta ? insta : p.tv ? `
+      <div class="tv-wrap rv">
+        <div class="tv">
+          <div class="tv-screen">
+            <video class="tv-video" data-src="${p.tv}" poster="${p.cover}" muted loop playsinline preload="none" aria-label="Spot TV ${p.name}"></video>
+            <span class="tv-glare" aria-hidden="true"></span>
+          </div>
+          <span class="tv-led" aria-hidden="true"></span>
+        </div>
+        <div class="tv-stand" aria-hidden="true"><i></i><b></b></div>
+        <button class="tv-sound meta" type="button" aria-pressed="false">Son</button>
+      </div>` : p.appstore ? `
+      <div class="as-duo rv">${(p.apps||[{name:p.name,icon:'S.',cat:'Mode &amp; accessoires',screens:p.screens}]).map((a,ai,all)=>{
+        const base=all.slice(0,ai).reduce((s,x)=>s+x.screens.length,0);   // rang de la 1re capture de cette app dans la visionneuse
+        return `
+        <div class="phones solo">
+          <button class="phone" type="button" data-img="${p.id}:${base}" data-base="${base}" aria-label="Agrandir la capture ${a.name} affichée">
+            <span class="ph-btn ph-action" aria-hidden="true"></span><span class="ph-btn ph-vol1" aria-hidden="true"></span><span class="ph-btn ph-vol2" aria-hidden="true"></span><span class="ph-btn ph-power" aria-hidden="true"></span>
+            <span class="ph-screen">
+              <span class="ph-slides">${a.screens.map((s,k)=>`<img class="ph-full" src="${s}" alt="${a.name} — capture App Store ${k+1}" loading="eager" decoding="async" draggable="false">`).join('')}</span>
+              <span class="ph-island" aria-hidden="true"></span>
+              <span class="ph-bar" aria-hidden="true"></span>
+              <span class="ph-glass" aria-hidden="true"></span>
+            </span>
+          </button>
+          <span class="ph-floor" aria-hidden="true"></span>
+          <div class="ph-dots" aria-hidden="true">${a.screens.map((_,k)=>`<i class="${k?'':'on'}"></i>`).join('')}</div>
+        </div>`; }).join('')}
+      </div>` : p.screens ? `
+      <div class="phones solo rv">${p.screens.map((src,i)=>`
+        <button class="phone" type="button" data-img="${p.id}:${i}" aria-label="Agrandir la capture ${i+1}">
+          <span class="ph-btn ph-action" aria-hidden="true"></span><span class="ph-btn ph-vol1" aria-hidden="true"></span><span class="ph-btn ph-vol2" aria-hidden="true"></span><span class="ph-btn ph-power" aria-hidden="true"></span>
+          <span class="ph-screen">
+            <span class="ph-slides">${p.screens.map((s,k)=>`<img class="ph-full" src="${s}" alt="${p.name} — capture App Store ${k+1}" loading="eager" decoding="async" draggable="false">`).join('')}</span>
+            <span class="ph-island" aria-hidden="true"></span>
+            <span class="ph-bar" aria-hidden="true"></span>
+            <span class="ph-glass" aria-hidden="true"></span>
+          </span>
+        </button>`).slice(0,1).join('')}
+        <span class="ph-floor" aria-hidden="true"></span>
+        ${p.screens.length>1 ? `<div class="ph-dots" aria-hidden="true">${p.screens.map((_,k)=>`<i class="${k?'':'on'}"></i>`).join('')}</div>` : ''}
+      </div>` : p.phones ? `
+      <div class="phones rv">${p.phones.map((src,i)=>`
+        <button class="phone ${i?'b':'a'}" type="button" data-img="${p.id}:${i}" aria-label="Agrandir la story ${i+1}">
+          <span class="ph-btn ph-action" aria-hidden="true"></span><span class="ph-btn ph-vol1" aria-hidden="true"></span><span class="ph-btn ph-vol2" aria-hidden="true"></span><span class="ph-btn ph-power" aria-hidden="true"></span>
+          <span class="ph-screen">
+            <span class="ph-island" aria-hidden="true"></span>
+            <span class="ph-status" aria-hidden="true"><b>9:41</b><span class="ph-ico">
+              <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+              <svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0zM3.4 6.8a6.5 6.5 0 0 1 9.2 0l-1.5 1.5a4.4 4.4 0 0 0-6.2 0zM1 4.4a9.9 9.9 0 0 1 14 0l-1.5 1.5a7.8 7.8 0 0 0-11 0z"/></svg>
+              <svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="17" height="8" rx="2"/><rect x="24.6" y="4" width="1.8" height="4" rx=".9" opacity=".5"/></svg>
+            </span></span>
+            <span class="ig-story">
+              <img src="${src}" alt="Story ${p.name} ${i+1}" loading="lazy" decoding="async">
+              <span class="ig-bars" aria-hidden="true">${p.phones.map((_,k)=>`<i class="${k<i?'done':k===i?'run':''}"></i>`).join('')}</span>
+              <span class="ig-head" aria-hidden="true"><img class="ig-av" src="assets/mgol/mg-logo.jpg" alt=""><span class="ig-name">mg_motor</span><span class="ig-time">2 h</span>
+                <svg class="ig-more" viewBox="0 0 20 4"><circle cx="2" cy="2" r="2"/><circle cx="10" cy="2" r="2"/><circle cx="18" cy="2" r="2"/></svg>
+                <svg class="ig-x" viewBox="0 0 14 14"><path d="M1 1l12 12M13 1 1 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+              <span class="ph-glare" aria-hidden="true"></span>
+            </span>
+            <span class="ig-reply" aria-hidden="true"><span class="ig-input">Envoyer un message</span>
+              <svg viewBox="0 0 24 24"><path d="M12 20.5s-8-4.9-8-11A4.5 4.5 0 0 1 12 6.4a4.5 4.5 0 0 1 8 3.1c0 6.1-8 11-8 11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M21.5 3 10 13.5M21.5 3l-7 18-4.5-7.5L2.5 9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+            <span class="ph-home" aria-hidden="true"></span>
+          </span>
+        </button>`).join('')}
+      </div>` : p.tear ? `
+      <div class="tear-wrap rv">
+        <div class="tear" id="tear" role="group" aria-label="Affiche à languettes Slow Fashion Map"></div>
+        <div class="pile-bar"><span class="meta" id="tearHint"></span><button class="btn" id="tearReset" type="button">Recoller ↻</button></div>
+      </div>` : p.pile ? `
+      <div class="pile-wrap rv">
+        <div class="pile" id="pile" style="aspect-ratio:${cropW}/994" role="img" aria-label="Étiquettes Antidote qui tombent et s'empilent"></div>
+        <div class="pile-bar"><span class="meta"></span><button class="btn" id="pileReplay" type="button">Relancer ↻</button></div>
+      </div>` : p.publuu ? `
+      <div class="publuu-wrap rv">${location.protocol==='file:'
+        // Publuu refuse d'être affiché dans une page ouverte depuis l'ordinateur (file://) : on montre le mockup et un lien
+        ? `<a class="publuu-off" href="${p.publuu.replace('?embed','')}" target="_blank" rel="noopener"><img src="${sized(p.images[0][0],'md')}" alt="${p.name}"><span class="btn">Feuilleter le magazine ↗</span></a>`
+        : `<iframe src="${p.publuu}" title="Magazine ${p.name} à feuilleter" loading="lazy" scrolling="no" allow="clipboard-write" allowfullscreen></iframe>`}
+      </div>` : p.flip && p.flip.length ? `
+      <div class="fb-wrap rv">
+        <div class="fb-scene" data-pages='${JSON.stringify(p.flip)}'${p.flipCover?' data-cover="1"':''}>
+        <div class="fb" role="img" aria-label="${p.name} : le livre se feuillette">
+          <div class="fb-book">
+            <span class="fb-shadow l" aria-hidden="true"></span><span class="fb-shadow r" aria-hidden="true"></span>
+            <span class="fb-stack l" aria-hidden="true"></span><span class="fb-stack r" aria-hidden="true"></span>${Array.from({length:Math.ceil(p.flip.length/2)},(_,s)=>`
+            <div class="fb-sheet">
+              <div class="fb-face front" style="background-image:url('${p.flip[2*s]}')"></div>
+              <div class="fb-face back"${p.flip[2*s+1]?` style="background-image:url('${p.flip[2*s+1]}')"`:''}></div>
+            </div>`).join('')}
+          </div>
+        </div>
+        </div>
+
+      </div>` : p.lightbox!==undefined ? `
+      <div class="lightbox-wrap rv">
+        <button class="lightbox" type="button" data-img="${p.id}:${p.lightbox}" aria-label="Agrandir l'affiche vitrine ${p.name}"
+                style="aspect-ratio:${p.images[p.lightbox][1]}/${p.images[p.lightbox][2]}">
+          <img src="${sized(p.images[p.lightbox][0],'md')}" alt="${p.name} — affiche vitrine 120 × 160" loading="lazy">
+          <span class="lb-glass" aria-hidden="true"></span>
+        </button>
+        <p class="meta lb-cap">Affiche vitrine · 120 × 160 cm</p>
+      </div>` : p.hero!==undefined ? `
+      <button class="crop rv" style="aspect-ratio:${p.images[p.hero][1]}/${p.images[p.hero][2]};cursor:zoom-in" data-img="${p.id}:${p.hero}" aria-label="Agrandir le visuel">
+        <img src="${sized(p.images[p.hero][0],'md')}" srcset="${sized(p.images[p.hero][0],'md')} 960w, ${p.images[p.hero][0]} ${p.images[p.hero][1]}w" sizes="(max-width:900px) 100vw, 55vw" alt="${p.name}" style="width:100%" loading="lazy" decoding="async">
+      </button>` : `
+      <button class="crop rv" style="aspect-ratio:${cropW}/994;cursor:zoom-in" data-open="${p.intro.page}" aria-label="Agrandir la page ${p.intro.page}">
+        <img src="${pg(p.intro.page)}" alt="${p.name} — page ${p.intro.page}" style="width:${(1920/cropW*100).toFixed(2)}%" loading="lazy">
+      </button>`}
+    </section>
+
+    ${demo}
+    ${p.wide!==undefined ? `
+    <section class="wide-shot rv">
+      <button type="button" data-img="${p.id}:${p.wide}" aria-label="Agrandir le visuel ${p.name}" style="aspect-ratio:${p.photos[p.wide][1]}/${p.photos[p.wide][2]}">
+        <img src="${p.photos[p.wide][0]}" alt="${p.name} — mockup" loading="lazy"></button>
+    </section>` : ''}
+    ${p.ipad || p.ipadImg || p.ipadShots || p.ipadVideo ? `
+    <section class="ipad-block">
+      <div class="ipad-bar">${p.ipad ? `
+        <p class="meta">Le site interactif</p>
+        <a class="btn site-btn" href="${p.ipad}" target="_blank" rel="noopener">Ouvrir en grand ↗</a>` : `
+        <p class="meta">Le site interactif</p>`}
+      </div>
+      <div class="ipad">
+        <span class="ipad-btn top" aria-hidden="true"></span><span class="ipad-btn v1" aria-hidden="true"></span><span class="ipad-btn v2" aria-hidden="true"></span>
+        <div class="ipad-body"><div class="ipad-glass">
+          <span class="ipad-cam" aria-hidden="true"></span>
+          <div class="ipad-screen">${p.ipad
+            ? `<iframe data-src="${p.ipad}" title="Site interactif ${p.name}" referrerpolicy="no-referrer" allow="fullscreen"></iframe>`
+            : p.ipadVideo
+            ? `<video class="ipad-video" data-sources='${JSON.stringify(p.ipadVideo).replace(/'/g,"&#39;")}' data-speed="${p.ipadSpeed||1}" poster="${p.ipadPoster||''}" muted loop playsinline preload="none" aria-label="Prototype ${p.name} en vidéo"></video>`
+            : p.ipadShots
+            ? p.ipadShots.map((s,k)=>`<img class="shot${k?'':' on'}" src="${s.src}" data-tap="${s.tap.join(',')}" alt="${k?'':'Site interactif '+p.name}" loading="lazy">`).join('') + `<span class="ipad-tap" aria-hidden="true"></span>`
+            : `<img src="${p.ipadImg}" alt="Site interactif ${p.name}" loading="lazy">`}</div>
+        </div></div>
+      </div>
+    </section>` : ''}
+    ${extra}
+    ${p.phoneVideo ? `
+    <section class="pv-block${p.tvVideo?' duo':''}">${p.tvVideo ? `
+      <div class="tv-wrap rv">
+        <div class="tv">
+          <div class="tv-screen">
+            <video class="tv-video" data-src="${p.tvVideo.src}" poster="${p.tvVideo.poster}" muted loop playsinline preload="none" aria-label="Spot TV ${p.name}"></video>
+            <span class="tv-glare" aria-hidden="true"></span>
+          </div>
+          <span class="tv-led" aria-hidden="true"></span>
+        </div>
+        <div class="tv-stand" aria-hidden="true"><i></i><b></b></div>
+        <button class="tv-sound meta" type="button" aria-pressed="false">Son</button>
+      </div>` : `
+      <div class="pv-text">
+        <h4 class="rv">${p.phoneVideo.title}</h4>
+        <p class="meta rv">${p.phoneVideo.caption}</p>
+      </div>`}
+      <div class="phones solo pv rv">
+        <div class="phone" aria-label="Vidéo verticale ${p.name}">
+          <span class="ph-btn ph-action" aria-hidden="true"></span><span class="ph-btn ph-vol1" aria-hidden="true"></span><span class="ph-btn ph-vol2" aria-hidden="true"></span><span class="ph-btn ph-power" aria-hidden="true"></span>
+          <span class="ph-screen">
+            <span class="pv-stills" aria-hidden="true">${(p.phoneVideo.stills||[p.phoneVideo.poster]).map((s,k)=>`<img src="${s}" alt=""${k?'':' class="on"'}>`).join('')}</span>
+            <video class="ph-full pv-video" src="${p.phoneVideo.src}" poster="${p.phoneVideo.poster}" autoplay muted loop playsinline preload="auto" data-always="1"></video>
+            <span class="ph-island" aria-hidden="true"></span>
+            <span class="ph-bar" aria-hidden="true"></span>
+            <span class="ph-glass" aria-hidden="true"></span>
+          </span>
+        </div>
+        <span class="ph-floor" aria-hidden="true"></span>
+        <button class="tv-sound meta" type="button" aria-pressed="false">Son</button>
+      </div>
+    </section>` : ''}
+    ${p.kits ? `
+    <section class="kits" aria-label="Kits de survie ${p.name}">
+      <div class="kits-head"><div><h4 class="rv">À chaque soirée son kit</h4><p class="kits-sub rv">Même base pour tous, plus un indispensable selon l'état dans lequel on rentre&nbsp;:<br>du verre de trop à la fermeture.</p></div></div>
+      <div class="kits-stage">${p.kits.map((k,i)=>`
+        <figure class="kit k${i}" style="--c:${k.c}">
+          <div class="kit-lift"><div class="kit-swing"><img src="${k.src}" alt="Kit ${k.name}" loading="lazy"></div></div>
+          <span class="kit-shadow" aria-hidden="true"></span>
+          <figcaption><b>${k.name}</b><span class="meta">${k.aka}</span></figcaption>
+        </figure>`).join('')}
+      </div>
+    </section>` : ''}
+    ${p.noReel ? '' : `
+    <section class="reel">
+      <div class="reel-head">
+        <span class="serif">${p.reelTitle||'Visuels'}</span>
+        <div class="reel-ctrl">
+          <button class="r-btn r-prev" type="button" aria-label="Pages précédentes">←</button>
+          <button class="r-btn r-next" type="button" aria-label="Pages suivantes">→</button>
+        </div>
+      </div>
+      <div class="progress"><i></i></div>
+      <div class="track">${p.images ? p.images.map(([src,w,hh],k)=>(p.reelSkip||[]).includes(k) ? '' : `
+        <button class="page free" style="aspect-ratio:${w}/${hh}" data-img="${p.id}:${k}" aria-label="${p.name}, visuel ${k+1} — agrandir">
+          <img src="${src}" alt="${p.name} — visuel ${k+1}" loading="${k<3?'eager':'lazy'}"></button>`).join('')
+        : p.pages.map((n,k)=> typeof n==='object' ? (([src,w,hh])=>`
+        <button class="page free" style="aspect-ratio:${w}/${hh}" data-img="${p.id}:${n.photo}" aria-label="${p.name}, visuel — agrandir">
+          <img src="${src}" alt="${p.name} — visuel" loading="lazy"></button>`)(p.photos[n.photo]) : `
+        <button class="page" data-open="${n}" aria-label="${p.name}, page ${n} — agrandir">
+          <img src="${pg(n)}" alt="${p.name} — page ${n}" loading="${k<3?'eager':'lazy'}">
+          <span class="no meta">Page ${String(n).padStart(2,'0')}</span></button>`).join('')}
+      </div>
+    </section>`}
+  </article>`));
+});
+
+// Titre fragmenté (Vestiges Volés)
+// le vrai logo (typographie découpée) est coupé en fragments qui se recomposent
+const frag = document.getElementById('fragTitle');
+const FC=16, FR=3;   // colonnes × rangées de fragments
+frag.innerHTML = `<span class="vv-logo">${Array.from({length:FC*FR},(_,k)=>{ const c=k%FC, r=Math.floor(k/FC);
+  return `<i style="left:${(c*100/FC).toFixed(3)}%;top:${(r*100/FR).toFixed(3)}%;width:${(100/FC+.05).toFixed(3)}%;height:${(100/FR+.05).toFixed(3)}%;background-position:${(c/(FC-1)*100).toFixed(3)}% ${(r/(FR-1)*100).toFixed(3)}%"></i>`; }).join('')}</span>`;
+const fragLetters = frag.querySelectorAll('.vv-logo i');
+const scatter = (amt)=> fragLetters.forEach(s=>{
+  s._x=(Math.random()-.5)*amt; s._y=(Math.random()-.5)*amt*.7; s._r=(Math.random()-.5)*amt*.5;
+});
+
+// Matériaux : chaque icône est découpée en fines bandes horizontales
+const STRIPS = 22;
+const mats = [...document.querySelectorAll('.mat')].map(el=>{
+  const box = el.querySelector('.mat-icon'), src = el.dataset.src;
+  box.innerHTML = Array.from({length:STRIPS},(_,i)=>
+    `<i style="top:${(i*100/STRIPS).toFixed(3)}%;height:${(100/STRIPS+.05).toFixed(3)}%;background-image:url('${src}');background-size:100% ${STRIPS*100}%;background-position:0 ${(i/(STRIPS-1)*100).toFixed(3)}%"></i>`).join('');
+  return {el, strips:[...box.children], hover:false};
+});
+
+/* ════════════════ iPhone : épaisseur et séparations d'antenne ════════════════ */
+// 12 couches de métal derrière la face avant : la tranche paraît polie (claire au centre, plus sombre vers l'avant et l'arrière)
+document.querySelectorAll('.phone').forEach(ph=>{
+  // coloris Argent de l'iPhone 17 Pro
+  const shades=['#a3a6ab','#b8bbbf','#cbcdd0','#dadcde','#e4e5e7','#e9eaec','#e4e5e7','#dadcde','#cbcdd0','#b8bbbf','#a3a6ab','#8c8f94'];
+  ph.insertAdjacentHTML('afterbegin',`<span class="ph-depth" aria-hidden="true">${shades.map((c,k)=>`<i style="--z:${(k+1)*3};--m:${c}"></i>`).join('')}</span>`
+    + ['l1','l2','r1','r2','t','b'].map(c=>`<span class="ph-ant ${c}" aria-hidden="true"></span>`).join(''));
+});
+
+/* ════════════════ MG Motor : le spot tourne dans la télé ════════════════ */
+document.querySelectorAll('.tv-wrap, .phones.pv').forEach(w=>{
+  const v=w.querySelector('video'), btn=w.querySelector('.tv-sound');
+  // lecture automatique sans clic : la vidéo doit être muette (exigence de Safari/Chrome) et relancée dès qu'elle est prête
+  v.muted=true; v.defaultMuted=true; v.playsInline=true; v.setAttribute('autoplay','');
+  // data-always : la vidéo de l'iPhone tourne en permanence, chargée dès l'ouverture, même hors de l'écran
+  const always=v.dataset.always==='1';
+  let visible=always;
+  const go=()=>{ if(visible) v.play().catch(()=>{}); };
+  if(always){
+    // la vidéo ne s'affiche que quand ses images défilent vraiment ; sinon les images fixes tournent en fondu
+    const stills=[...w.querySelectorAll('.pv-stills img')]; let si=0;
+    setInterval(()=>{ if(v.classList.contains('live')||stills.length<2) return; stills[si].classList.remove('on'); si=(si+1)%stills.length; stills[si].classList.add('on'); },2200);
+    v.addEventListener('timeupdate',()=>{ if(v.currentTime>0.05 && !v.paused) v.classList.add('live'); });
+    v.addEventListener('pause',()=>v.classList.remove('live'));
+    ['loadeddata','canplay','pause'].forEach(e=>v.addEventListener(e,()=>{ if(v.paused) v.play().catch(()=>{}); })); go();
+    ['scroll','pointerdown','touchstart','keydown'].forEach(e=>addEventListener(e,()=>{ if(v.paused) go(); },{passive:true}));
+    btn.addEventListener('click',()=>{ v.muted=!v.muted; btn.setAttribute('aria-pressed',!v.muted); go(); });
+    return; }
+  ['loadeddata','canplay'].forEach(e=>v.addEventListener(e,go));
+  new IntersectionObserver(es=>{
+    visible=es[0].isIntersecting;
+    if(visible){ if(!v.src){ v.src=v.dataset.src; v.load(); } go(); } else v.pause();
+  },{rootMargin:'300px 0px'}).observe(w);
+  // si le navigateur a quand même bloqué la lecture, elle démarre au premier geste du visiteur (scroll, toucher, clic)
+  ['scroll','pointerdown','touchstart','keydown'].forEach(e=>addEventListener(e,()=>{ if(visible && v.paused) go(); },{passive:true}));
+  // son coupé par défaut ; le visiteur peut l'activer
+  btn.addEventListener('click',()=>{ v.muted=!v.muted; btn.setAttribute('aria-pressed',!v.muted); if(!v.muted) v.play().catch(()=>{}); });
+});
+
+/* ════════════════ Fiches App Store (Sézane, Showroomprivé) : les captures défilent dans la page App Store ════════════════ */
+document.querySelectorAll('.phones.appstore').forEach((box,b)=>{
+  const track=box.querySelector('.as-track'), imgs=[...track.children], dots=[...box.querySelectorAll('.ph-dots i')], btn=box.querySelector('.phone');
+  const base=+(btn.dataset.base||0);
+  let i=0;
+  // décalage d'une capture = largeur d'une capture + l'écart entre deux
+  const step=()=> imgs[1] ? imgs[1].offsetLeft-imgs[0].offsetLeft : 0;
+  const last=()=> imgs.length-2;   // deux captures restent visibles en fin de carrousel
+  const show=k=>{ i=k>last()?0:k; track.style.transform=`translateX(${-i*step()}px)`;
+    dots.forEach((d,n)=>d.classList.toggle('on',n===i)); btn.dataset.img=btn.dataset.img.replace(/:\d+$/,':'+(base+i)); };
+  show(0); addEventListener('resize',()=>show(i));
+  // même rythme pour chaque iPhone, le second décalé d'une demi-mesure pour qu'ils ne glissent pas en même temps
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+    setTimeout(()=>setInterval(()=>{ if(!document.hidden) show(i+1); },2400), (b%2)*1200);
+});
+
+/* ════════════════ Post Instagram : les visuels du carrousel glissent dans l'iPhone ════════════════ */
+document.querySelectorAll('.kw-insta').forEach(box=>{
+  const track=box.querySelector('.kw-track'), n=track.children.length, dots=[...box.querySelectorAll('.kw-dots i')];
+  let i=0;
+  if(n>1) setInterval(()=>{ if(document.hidden) return;
+    i=(i+1)%n; track.style.transform=`translateX(${-i*100}%)`; dots.forEach((d,k)=>d.classList.toggle('on',k===i)); },2800);
+});
+
+/* ════════════════ Fiches App Store : les écrans défilent dans l'iPhone ════════════════ */
+document.querySelectorAll('.phones.solo:not(.pv):not(.appstore)').forEach(box=>{
+  const track=box.querySelector('.ph-slides'), imgs=[...track.children], dots=[...box.querySelectorAll('.ph-dots i')], btn=box.querySelector('.phone');
+  const base=+(btn?.dataset.base||0);   // iPhones côte à côte : rang de la 1re capture de cet iPhone dans la visionneuse
+  const lag=box.closest('.as-duo') && box.previousElementSibling ? 1100 : 0;   // le 2e iPhone glisse en décalé
+  let i=0, timer=null;
+  // « Réduire les animations » activé sur le Mac : les écrans changent quand même, en fondu au lieu de glisser
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce) box.classList.add('fade');
+  const show=k=>{ i=(k+imgs.length)%imgs.length;
+    if(!reduce) track.style.transform=`translateX(${-i*100}%)`;
+    imgs.forEach((im,n)=>im.classList.toggle('on',n===i)); dots.forEach((d,n)=>d.classList.toggle('on',n===i));
+    if(btn) btn.dataset.img=btn.dataset.img.replace(/:\d+$/,':'+(base+i)); };   // le clic agrandit l'écran affiché
+  show(0);
+  if(imgs.length<2) return;
+  // défile en continu dès l'ouverture de la page, sans attendre ni dépendre du scroll (pas de pause au survol)
+  imgs.forEach(im=>{ if(im.decode) im.decode().catch(()=>{}); });   // décodage anticipé : pas d'écran blanc
+  setTimeout(()=>{ timer=setInterval(()=>{ if(!document.hidden) show(i+1); },2200); }, lag);
+});
+
+/* ════════════════ Édition : le livre se feuillette tout seul ════════════════ */
+// Rendu principal : StPageFlip (pages qui se courbent, ombres réalistes, coins attrapables).
+// Téléchargé seulement à l'approche du projet ; s'il ne charge pas, le feuilletage CSS ci-dessous prend le relais.
+document.querySelectorAll('.fb-scene[data-pages]').forEach(scene=>{
+  const pages=JSON.parse(scene.dataset.pages), fb=scene.querySelector('.fb');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fallback=()=>{ if(!fb.dataset.ready){ fb.dataset.ready=1; initCssBook(fb); } };
+  const load=()=>new Promise((ok,ko)=>{ if(window.St) return ok(); const s=document.createElement('script');
+    s.src='assets/page-flip.browser.js'; s.onload=ok; s.onerror=ko; document.head.appendChild(s); });   // copie locale de page-flip 2.0.7 : marche aussi hors ligne
+  // toutes les pages sont chargées et décodées AVANT de lancer le livre : aucune page vide ni saccade pendant les tours
+  const preload=()=>Promise.all(pages.map(src=>new Promise(r=>{ const im=new Image(); im.onload=()=>(im.decode?im.decode().catch(()=>{}):Promise.resolve()).then(()=>r(im)); im.onerror=()=>r(im); im.src=src; })));
+  const start=()=>Promise.all([load(),preload()]).then(([,imgs])=>{
+    // proportions du livre = celles des pages intérieures (la couverture, un peu plus étroite, est ajustée à ce format)
+    const ref=imgs[Math.min(2,imgs.length-1)], ratio=(ref.naturalWidth||1145)/(ref.naturalHeight||1658);
+    const host=document.createElement('div'); host.className='pf-host';
+    const book=document.createElement('div'); book.className='pf-book';
+    // l'image est un élément à l'intérieur de la page : la bibliothèque réécrit le style des pages, pas leur contenu
+    pages.forEach((src,i)=>{ const d=document.createElement('div'); d.className='pf-page';
+      d.innerHTML=`<img class="pf-img${i===0?' full':''}" src="${src}" alt="" draggable="false" decoding="sync">`; book.appendChild(d); });
+    host.innerHTML='<span class="pf-halo" aria-hidden="true"></span><span class="pf-board" aria-hidden="true"></span><span class="pf-edge" aria-hidden="true"></span>';
+    host.appendChild(book);
+    host.insertAdjacentHTML('beforeend','<span class="pf-gutter" aria-hidden="true"></span>');
+    fb.replaceWith(host);
+    const H=1000, W=Math.round(H*ratio);
+    // magazine (data-cover) : couverture seule, puis les doubles pages telles que mises en page (2-3, 4-5…)
+    const cover=scene.dataset.cover==='1';
+    const pf=new St.PageFlip(book,{width:W,height:H,size:'stretch',minWidth:90,maxWidth:2000,minHeight:130,maxHeight:3000,   // petits minimums : le livre tient sur un téléphone
+      showCover:cover,drawShadow:true,maxShadowOpacity:.45,flippingTime:1200,usePortrait:false,autoSize:true,mobileScrollSupport:false,showPageCorners:true});
+    pf.loadFromHTML(book.querySelectorAll('.pf-page'));
+    const n=pf.getPageCount();
+    // épaisseur des blocs de pages : la gauche s'épaissit, la droite s'amincit au fil de la lecture
+    const edge=host.querySelector('.pf-edge');
+    // magazine : tranche bien plus fine qu'un livre relié, et rien à gauche tant qu'il est fermé
+    if(cover) host.classList.add('mag');
+    const [t0,t1]=cover?[.25,.9]:[1.2,3.6];
+    const thick=i=>{ const t=Math.min(1,Math.max(0,i/Math.max(1,n-2))); edge.style.setProperty('--lw',(t0+t1*t).toFixed(2)+'%'); edge.style.setProperty('--rw',(t0+t1-t1*t).toFixed(2)+'%');
+      host.classList.toggle('closed',cover&&i===0); };
+    pf.on('flip',e=>thick(e.data)); thick(0);
+    // livre toujours ouvert en double page et immobile ; à la fin, il revient à la première double page
+    let timer=null;
+    const step=()=>{ if(pf.getCurrentPageIndex()>=n-2) pf.flip(0,'top'); else pf.flipNext('top'); };
+    const play=()=>{ clearInterval(timer); if(!reduce) timer=setInterval(step,3200); };
+    new IntersectionObserver(es=>es[0].isIntersecting?play():clearInterval(timer),{threshold:.3}).observe(host);
+    host.addEventListener('mouseenter',()=>clearInterval(timer));
+    host.addEventListener('mouseleave',play);
+    // flèches sous le livre : le visiteur tourne les pages lui-même ; la lecture automatique reprend 10 s après
+    const nav=document.createElement('div'); nav.className='pf-nav';
+    nav.innerHTML='<button class="btn" type="button" aria-label="Page précédente">←</button><span class="meta"></span><button class="btn" type="button" aria-label="Page suivante">→</button>';
+    const [prev,count,next]=nav.children; let resume=null;
+    const manual=go=>{ clearInterval(timer); clearTimeout(resume); go(); resume=setTimeout(play,10000); };
+    prev.addEventListener('click',()=>manual(()=>pf.flipPrev('top')));
+    next.addEventListener('click',()=>manual(()=>pf.flipNext('top')));
+    // compteur : « 1 / 41 » pour la couverture, puis la double page affichée (« 2–3 / 41 »)
+    const label=i=>{ const a=(cover? i-(i+1)%2 : i-i%2)+1, b=Math.min(a+1,n); count.textContent=`${cover&&i===0?1:a===b?a:a+' · '+b} / ${n}`; };
+    pf.on('flip',e=>label(e.data)); label(0);
+    host.after(nav);
+  }).catch(fallback);
+  new IntersectionObserver((es,o)=>{ if(es[0].isIntersecting){ o.disconnect(); start(); } },{rootMargin:'600px 0px'}).observe(scene);
+});
+
+function initCssBook(fb){
+  const sheets=[...fb.querySelectorAll('.fb-sheet')], n=sheets.length;
+  // proportions réelles des pages, lues sur la couverture
+  const url=sheets[0].querySelector('.front').style.backgroundImage.slice(5,-2), probe=new Image();
+  probe.onload=()=>fb.style.setProperty('--pr',(probe.naturalWidth/probe.naturalHeight).toFixed(4)); probe.src=url;
+  let k=0, timer=null;                                   // k = nombre de feuilles déjà tournées
+  const layer=()=>sheets.forEach((s,i)=>s.style.zIndex = i<k ? i+1 : n-i+n);
+  const state=()=>{ fb.classList.toggle('closed',k===0); fb.classList.toggle('ended',k===n); };
+  const turn=()=>{
+    if(k<n){
+      const s=sheets[k]; s.style.zIndex=3*n; s.classList.add('flipped','turning'); k++;
+      setTimeout(()=>{ s.classList.remove('turning'); layer(); },1250);
+    } else {                                              // fin : le livre se referme en revenant à la couverture
+      sheets.slice().reverse().forEach((s,j)=>setTimeout(()=>{ s.style.zIndex=3*n; s.classList.remove('flipped'); },j*90));
+      k=0; setTimeout(layer,1250+n*90);
+    }
+    state();
+  };
+  layer(); state();
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const play=()=>{ clearInterval(timer); if(!reduce) timer=setInterval(turn,2400); };
+  new IntersectionObserver(es=>es[0].isIntersecting?play():clearInterval(timer),{threshold:.3}).observe(fb);
+  fb.addEventListener('mouseenter',()=>clearInterval(timer));
+  fb.addEventListener('mouseleave',play);
+  fb.addEventListener('click',turn);
+}
+
+/* ════════════════ Monoprix : les A3 suivent la souris en 3D ════════════════ */
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  document.querySelectorAll('.a3').forEach(a=>{
+    const base=a.classList.contains('a3-0')?-1.5:1.2, sheen=a.querySelector('.a3-sheen');
+    a.addEventListener('mousemove',e=>{
+      const r=a.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+      a.style.transform=`rotateY(${x*14}deg) rotateX(${-y*10}deg) translateZ(30px)`;
+      sheen.style.setProperty('--sa',(115+x*60)+'deg'); sheen.style.opacity=1;
+    });
+    a.addEventListener('mouseleave',()=>{ a.style.transform=`rotate(${base}deg)`; sheen.style.opacity=.6; });
+  });
+}
+
+/* ════════════════ Vestiges Volés : le site dans l'iPad ════════════════ */
+document.querySelectorAll('.ipad').forEach(pad=>{
+  const screen=pad.querySelector('.ipad-screen'), frame=screen.querySelector('iframe'), body=pad.querySelector('.ipad-body');
+  // le site est affiché à la taille d'un écran d'iPad (1210 px de large), réduit pour tenir dans l'écran dessiné
+  // (pas d'iframe tant que l'écran n'affiche qu'une image provisoire)
+  if(frame){
+    const fit=()=>{ const s=screen.clientWidth/1210; frame.style.transform=`scale(${s})`; frame.style.height=(screen.clientHeight/s)+'px'; };
+    fit(); new ResizeObserver(fit).observe(screen);
+    new IntersectionObserver((es,o)=>{ if(es[0].isIntersecting){ frame.src=frame.dataset.src; o.disconnect(); } },{rootMargin:'800px 0px'}).observe(pad);
+  }
+  // vidéo du prototype : chargée seulement à l'approche de l'iPad, accélérée, en pause quand on ne la voit plus
+  const vid=screen.querySelector('video.ipad-video');
+  if(vid){
+    new IntersectionObserver(es=>{
+      if(es[0].isIntersecting){
+        // le navigateur choisit la première version qu'il sait lire (HEVC net, sinon H.264)
+        if(!vid.querySelector('source')){
+          JSON.parse(vid.dataset.sources).forEach(s=>{ const el=document.createElement('source'); el.src=s.src; el.type=s.type; vid.appendChild(el); });
+          vid.load();
+        }
+        vid.playbackRate=+vid.dataset.speed||1; vid.play().catch(()=>{});
+      } else vid.pause();
+    },{rootMargin:'300px 0px'}).observe(pad);
+    vid.addEventListener('loadedmetadata',()=>{ vid.playbackRate=+vid.dataset.speed||1; });
+  }
+  // maquette en attendant le site : un doigt touche l'écran, puis l'écran suivant apparaît en fondu (pause hors de l'écran)
+  const shots=[...screen.querySelectorAll('img.shot')], tap=screen.querySelector('.ipad-tap');
+  if(shots.length>1 && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    let i=0, timer=null;
+    const step=()=>{
+      const [x,y]=shots[i].dataset.tap.split(',');
+      tap.style.left=x+'%'; tap.style.top=(3.15+y*.937)+'%';   // l'image (format maquette) est un peu moins haute que l'écran : bandes noires de 3,15 %
+      tap.classList.remove('go'); void tap.offsetWidth; tap.classList.add('go');
+      setTimeout(()=>{ shots[i].classList.remove('on'); i=(i+1)%shots.length; shots[i].classList.add('on'); },420);
+    };
+    new IntersectionObserver(es=>{ clearInterval(timer); if(es[0].isIntersecting) timer=setInterval(step,3000); }).observe(pad);
+  }
+  // l'iPad se redresse en douceur quand on descend jusqu'à lui
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches && window.gsap){
+    gsap.fromTo(body,{rotateX:24,y:40},{rotateX:0,y:0,ease:'power2.out',
+      scrollTrigger:{trigger:pad,start:'top 95%',end:'top 35%',scrub:1}});
+  }
+});
+
+/* ════════════════ Slow Fashion Map : le site dans l'ordinateur ════════════════ */
+document.querySelectorAll('.laptop').forEach(lap=>{
+  const screen=lap.querySelector('.screen'), frame=screen.querySelector('iframe'), lid=lap.querySelector('.lid');
+  // le site est affiché comme sur un écran d'ordinateur (1440 px de large), réduit pour tenir dans l'écran dessiné
+  const fit=()=>{ const s=screen.clientWidth/1440; frame.style.transform=`scale(${s})`; frame.style.height=(screen.clientHeight/s)+'px'; };
+  fit(); new ResizeObserver(fit).observe(screen);
+  // le site n'est chargé que lorsqu'on approche de l'ordinateur (évite de ralentir l'ouverture du portfolio)
+  new IntersectionObserver((es,o)=>{ if(es[0].isIntersecting){ frame.src=frame.dataset.src; o.disconnect(); } },{rootMargin:'800px 0px'}).observe(lap);
+  // l'écran s'ouvre quand on descend jusqu'à l'ordinateur
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches && window.gsap){
+    // légère ouverture : l'écran part un peu incliné vers l'avant et se redresse
+    gsap.fromTo(lid,{rotateX:-28},{rotateX:0,ease:'power2.out',
+      scrollTrigger:{trigger:lap,start:'top 95%',end:'top 30%',scrub:1}});
+  }
+});
+
+/* ════════════════ Slow Fashion Map : affiche à languettes à arracher ════════════════ */
+(function(){
+  const box=document.getElementById('tear'); if(!box) return;
+  const W=1080, H=1350, TOP=662;                       // dimensions de l'affiche d'origine (px)
+  // position des 6 languettes dans l'image : [gauche, droite, bas]
+  const TABS=[[70,219,1160],[219,378,1158],[378,500,1156],[500,636,1156],[636,768,1146],[768,940,1128]];
+  const pc=(v,t)=>(v/t*100).toFixed(3)+'%';
+  const tabs=TABS.map(([x0,x1,y1],i)=>{
+    const t=document.createElement('button'); t.type='button'; t.className='tab';
+    t.setAttribute('aria-label',`Arracher la languette ${i+1}`);
+    t.style.clipPath=`inset(${pc(TOP-4,H)} ${pc(W-x1,W)} ${pc(H-y1,H)} ${pc(x0,W)})`;
+    t.style.transformOrigin=`${pc((x0+x1)/2,W)} ${pc(TOP,H)}`;
+    box.appendChild(t); return t;
+  });
+  const head=document.createElement('div');           // le haut de l'affiche, par-dessus le haut des languettes
+  head.style.clipPath=`inset(0 0 ${pc(H-TOP-4,H)} 0)`; box.appendChild(head);
+  const hint=document.getElementById('tearHint'), reset=document.getElementById('tearReset');
+  const left=()=>tabs.filter(t=>!t.classList.contains('gone')).length;
+  const say=()=>{ const n=left(); hint.textContent = n===6 ? 'Arrachez une languette' : n ? `Encore ${n} languette${n>1?'s':''}` : 'Toutes les languettes sont parties ★'; };
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  tabs.forEach(t=>t.addEventListener('click',()=>{
+    if(t.classList.contains('gone')) return;
+    t.classList.add('gone'); t.style.transition='none';
+    if(reduce){ gsap.to(t,{opacity:0,duration:.3}); }
+    else gsap.timeline()
+      .to(t,{rotation:(Math.random()-.5)*8,y:10,duration:.12,ease:'power2.out'})                    // on tire…
+      .to(t,{y:()=>box.clientHeight*.9,x:(Math.random()-.5)*160,rotation:(Math.random()<.5?-1:1)*(25+Math.random()*50),
+             opacity:0,duration:1.1,ease:'power2.in'});                                               // …et elle tombe
+    say();
+  }));
+  reset.addEventListener('click',()=>{
+    tabs.forEach((t,i)=>{ t.classList.remove('gone');
+      gsap.fromTo(t,{y:-30,x:0,rotation:0,opacity:0},{y:0,opacity:1,duration:.5,delay:i*.06,ease:'back.out(1.6)',
+        onComplete:()=>{ gsap.set(t,{clearProps:'transform,opacity'}); t.style.transition=''; }}); });
+    say();
+  });
+  say();
+})();
+
+/* ════════════════ Antidote : étiquettes qui tombent et s'empilent (moteur physique Matter.js) ════════════════ */
+(function(){
+  const box = document.getElementById('pile'); if(!box) return;
+  const E = 'assets/book/etiquettes/';
+  // uniquement les étiquettes rectangulaires (couleur + fond noir), mélangées
+  const RECTS = ['h-rose','n-bleu','h-jaune','n-rouge','h-bleu','n-rose','h-rouge','n-jaune'];
+  const COUNT = 25;                                     // nombre d'étiquettes qui tombent (30 → 25 pour éviter qu'elles se chevauchent trop)
+  const SIZE  = .40;                                    // largeur d'une étiquette ≈ 40 % de la zone
+  const STICKERS = Array.from({length:COUNT},(_,i)=>RECTS[(i*3)%RECTS.length]);
+  const ratio = () => 779/235;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const touch = matchMedia('(pointer: coarse)').matches;
+  let engine=null, items=[], timers=[], raf=null, started=false, visible=false, release=null;
+
+  // repli sans moteur (hors ligne ou mouvements réduits) : pile fixe
+  function staticPile(){
+    box.innerHTML=''; box.classList.add('static');
+    const W=box.clientWidth, H=box.clientHeight;
+    STICKERS.slice(0,18).forEach((n,i)=>{
+      const w=W*SIZE, h=w/ratio(n), img=new Image(); img.src=E+n+'.jpg'; img.alt='';
+      img.style.width=w+'px'; img.style.height=h+'px';
+      const x=(i*37%100)/100*(W-w), y=H-h-(i*H/16)%(H*.7);
+      img.style.transform=`translate(${x}px,${y}px) rotate(${((i*53)%50)-25}deg)`; box.appendChild(img);
+    });
+  }
+
+  function clear(){
+    timers.forEach(clearTimeout); timers=[]; cancelAnimationFrame(raf); raf=null;
+    if(release){ removeEventListener('mouseup',release); box.removeEventListener('mouseleave',release); release=null; }
+    if(engine){ Matter.World.clear(engine.world,false); Matter.Engine.clear(engine); }
+    items=[]; box.innerHTML='';
+  }
+
+  // le moteur physique n'est téléchargé que lorsqu'on arrive sur Antidote
+  let loading=null;
+  const loadMatter=()=> loading || (loading=new Promise((ok,ko)=>{ const s=document.createElement('script');
+    s.src='https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js'; s.onload=ok; s.onerror=ko; document.head.appendChild(s); }));
+  function start(){
+    if(reduce){ staticPile(); return; }
+    if(!window.Matter){ started=true; loadMatter().then(()=>{ started=false; start(); }).catch(staticPile); return; }
+    clear(); started=true;
+    const {Engine,Bodies,Composite,Body,Mouse,MouseConstraint}=Matter;
+    const W=box.clientWidth, H=box.clientHeight, T=200;
+    engine=Engine.create({positionIterations:12,velocityIterations:10}); engine.gravity.y=1.1;
+    Composite.add(engine.world,[
+      Bodies.rectangle(W/2,H+T/2,W*3,T,{isStatic:true}),        // sol
+      Bodies.rectangle(-T/2,H/2-H,T,H*4,{isStatic:true}),       // mur gauche
+      Bodies.rectangle(W+T/2,H/2-H,T,H*4,{isStatic:true}),      // mur droit
+    ]);
+    // attraper / lancer à la souris (pas sur écran tactile, pour garder le scroll)
+    if(!touch){
+      const mouse=Mouse.create(box);
+      ['mousewheel','DOMMouseScroll','wheel'].forEach(ev=>mouse.element.removeEventListener(ev,mouse.mousewheel));
+      const mc=MouseConstraint.create(engine,{mouse,constraint:{stiffness:.18,damping:.12,render:{visible:false}}});
+      Composite.add(engine.world, mc);
+      // relâcher même si le bouton est lâché hors de la zone (sinon l'étiquette reste collée au curseur)
+      release=e=>{ mouse.button=-1; mc.body=null; mc.constraint.bodyB=null; mc.constraint.pointB=null; };
+      addEventListener('mouseup',release); box.addEventListener('mouseleave',release);
+      box.addEventListener('mousedown',e=>e.preventDefault());   // pas de sélection de texte pendant le glisser
+    }
+    // limite la vitesse : une étiquette lancée fort ne traverse pas les murs et ne tremble pas
+    Matter.Events.on(engine,'beforeUpdate',()=>{
+      for(const it of items){
+        const b=it.body, v=b.velocity, s=Math.hypot(v.x,v.y), MAX=28;
+        if(s>MAX) Body.setVelocity(b,{x:v.x/s*MAX,y:v.y/s*MAX});
+        if(Math.abs(b.angularVelocity)>.35) Body.setAngularVelocity(b,Math.sign(b.angularVelocity)*.35);
+        // si une étiquette sort malgré tout, on la remet en haut
+        if(b.position.y>H+200 || b.position.x<-200 || b.position.x>W+200){ Body.setPosition(b,{x:W/2,y:-it.h}); Body.setVelocity(b,{x:0,y:0}); }
+      }
+    });
+    STICKERS.forEach((n,i)=>timers.push(setTimeout(()=>{
+      const w=W*SIZE*(0.88+Math.random()*.24), h=w/ratio(n);
+      const x=w/2+Math.random()*(W-w), y=-h-20;
+      const body=Bodies.rectangle(x,y,w,h,{restitution:.15,friction:.8,frictionStatic:1,frictionAir:.015,density:.002,slop:.02,angle:(Math.random()-.5)*.9});
+      Body.setAngularVelocity(body,(Math.random()-.5)*.1);
+      Composite.add(engine.world,body);
+      const img=new Image(); img.src=E+n+'.jpg'; img.alt=''; img.style.width=w+'px'; img.style.height=h+'px';
+      box.appendChild(img); items.push({body,img,w,h});
+    }, 260 + i*150)));
+    loop();
+  }
+
+  function loop(){
+    if(!visible){ raf=null; return; }
+    Matter.Engine.update(engine,1000/60);
+    for(const it of items){
+      const {x,y}=it.body.position;
+      it.img.style.transform=`translate(${x-it.w/2}px,${y-it.h/2}px) rotate(${it.body.angle}rad)`;
+    }
+    raf=requestAnimationFrame(loop);
+  }
+
+  // démarre quand la zone devient visible, se met en pause hors écran
+  new IntersectionObserver(es=>es.forEach(e=>{
+    visible=e.isIntersecting;
+    if(visible && !started) start();
+    else if(visible && engine && !raf) loop();
+  }),{threshold:.25}).observe(box);
+
+  document.getElementById('pileReplay').addEventListener('click',()=>{ started=false; visible=true; start(); });
+  // relance seulement si la largeur change (évite de tout refaire quand la barre d'adresse mobile bouge)
+  let rt, lastW=box.clientWidth;
+  addEventListener('resize',()=>{ clearTimeout(rt); rt=setTimeout(()=>{ if(started && box.clientWidth!==lastW){ lastW=box.clientWidth; start(); } },300); });
+})();
+
+
+// Contact : copier l'adresse email
+document.getElementById('copyMail').addEventListener('click', async e=>{
+  const b=e.currentTarget;
+  try{ await navigator.clipboard.writeText('ambre1308@icloud.com'); b.textContent='Copiée ✓'; }
+  catch(err){ b.textContent='Sélectionnez l’adresse'; }
+  setTimeout(()=>b.textContent='Copier',1800);
+});
+
+// Contact : formulaire → envoi direct par e-mail (FormSubmit) ; lien mail en secours si l'envoi échoue
+(function(){
+  const f=document.getElementById('talkForm'), err=document.getElementById('talkErr');
+  let objet='Poste en CDI / CDD';
+  f.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{
+    f.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c)); objet=c.dataset.v;
+  }));
+  f.addEventListener('input',e=>{ e.target.closest('.fld')?.classList.remove('bad'); err.textContent=''; });
+  const send=f.querySelector('.send'), note=document.getElementById('talkNote');
+  f.addEventListener('submit',async e=>{
+    e.preventDefault();
+    if(f._honey.value) return;
+    const nom=f.nom.value.trim(), mail=f.email.value.trim(), ent=f.entreprise.value.trim(), msg=f.message.value.trim();
+    const bad=[];
+    if(!nom) bad.push([f.nom,'votre nom']);
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) bad.push([f.email,'un e-mail valide']);
+    if(!msg) bad.push([f.message,'un message']);
+    f.querySelectorAll('.fld').forEach(x=>x.classList.remove('bad'));
+    if(bad.length){ bad.forEach(([el])=>el.closest('.fld').classList.add('bad')); err.textContent='Merci d’indiquer '+bad.map(b=>b[1]).join(', ')+'.'; bad[0][0].focus(); return; }
+    const subject=`${objet} : ${nom}${ent?' ('+ent+')':''}`;
+    const body=`${msg}\n\n${nom}${ent?'\n'+ent:''}\n${mail}`;
+    send.disabled=true; send.firstChild.textContent='Envoi en cours… ';
+    try{
+      const res=await fetch('https://formsubmit.co/ajax/ambre1308@icloud.com',{
+        method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body:JSON.stringify({nom, email:mail, entreprise:ent, objet, message:msg,
+          _subject:`Portfolio · ${subject}`, _replyto:mail, _template:'table'})
+      });
+      const data=await res.json().catch(()=>({}));
+      if(!res.ok || String(data.success)!=='true') throw new Error(data.message||res.status);
+      f.reset();
+      note.textContent='Merci ! Votre message est bien envoyé, je vous réponds très vite.';
+    }catch(x){
+      const href=`mailto:ambre1308@icloud.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      note.innerHTML=`L’envoi n’a pas abouti. Écrivez-moi directement : <a class="ul" href="${href}">ambre1308@icloud.com</a>`;
+    }finally{
+      send.disabled=false; send.firstChild.textContent='Envoyer le message ';
+    }
+  });
+})();
+
+/* ════════════════ Aperçu au survol du sommaire ════════════════ */
+const peek=document.getElementById('peek'), peekImg=document.getElementById('peekImg');
+toc.querySelectorAll('.toc-row').forEach(a=>{
+  a.addEventListener('mouseenter',()=>{ if(!a.dataset.peek) return; peekImg.src=a.dataset.peek; peek.classList.toggle('photo',a.dataset.photo==='1'); peek.classList.add('on'); });
+  a.addEventListener('mouseleave',()=>peek.classList.remove('on'));
+});
+// l'image suit la souris avec un léger retard, et passe à gauche du curseur près du bord droit
+let px=0, py=0, tx2=0, ty2=0;
+window.addEventListener('mousemove',e=>{ tx2=e.clientX; ty2=e.clientY; peek.classList.toggle('left', e.clientX > innerWidth*.58); });
+(function follow(){ px+=(tx2-px)*.16; py+=(ty2-py)*.16; peek.style.left=px+'px'; peek.style.top=py+'px'; requestAnimationFrame(follow); })();
+
+/* ════════════════ Visionneuse (pages du book, ou visuels d'un projet) ════════════════ */
+const viewer=document.getElementById('viewer'), vImg=document.getElementById('vImg'), vFrame=vImg.parentElement,
+      vCount=document.getElementById('vCount'), vLabel=document.getElementById('vLabel'), vThumbs=document.getElementById('vThumbs');
+// le book PDF complet (pages recadrées sous le bandeau)
+// pages retirées du book en ligne (6 : les Maisons en couleurs, remplacées par l'animation ; 16 : titre Vestiges Volés blanc sur noir ; 21 : mockup iPad, remplacé par sa version HD dans les visuels ; 26 : anciennes devantures Antidote, remplacées par façade.jpg et lobby.jpg ; 27 : les kits Antidote, remplacés par l'animation ; 32 : signalétique, regroupée avec les logos en page 24)
+const HIDDEN_PAGES = [6,16,21,26,27,32];
+const BOOK = range(1,TOTAL).filter(n=>!HIDDEN_PAGES.includes(n)).map(n=>{ const p=pageOwner(n); return {n,src:pg(n),crop:true,label: p ? `${p.name}` : (n===1?'Couverture':'Sommaire')}; });
+// visuels libres d'un projet (mockups, photos…)
+const setOf = id => { const p=PROJECTS.find(x=>x.id===id); return (p.images||p.photos||p.screens.map(s=>[s])).map(im=>({src:im[0],crop:false,label:`${p.name}`})); };
+let list=BOOK, cur=0, lastFocus=null;
+function buildThumbs(){
+  vThumbs.innerHTML='';
+  list.forEach((it,i)=>{ const b=h(`<button aria-label="Image ${i+1}"><img src="${sized(it.src,'xs')}" alt="" loading="lazy" decoding="async"></button>`); b.addEventListener('click',()=>show(i)); vThumbs.appendChild(b); });
+}
+function show(i){
+  const N=list.length; cur=(i+N)%N; const it=list[cur];
+  vFrame.classList.toggle('free',!it.crop);
+  vImg.src=it.src; vImg.alt=it.label;
+  vCount.textContent=`${pad2(cur+1)} / ${pad2(N)}`; vLabel.textContent=it.label;
+  [...vThumbs.children].forEach((b,k)=>b.classList.toggle('on',k===cur));
+  vThumbs.children[cur].scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
+  [cur+1,cur-1].forEach(k=>{ if(list[k]){ const im=new Image(); im.src=list[k].src; } });
+}
+function openViewer(l,i){ lastFocus=document.activeElement; if(list!==l){ list=l; buildThumbs(); } viewer.classList.add('open'); document.body.classList.add('lock'); show(i); document.getElementById('vClose').focus(); }
+buildThumbs();
+function closeViewer(){ viewer.classList.remove('open'); document.body.classList.remove('lock'); lastFocus&&lastFocus.focus({preventScroll:true}); }
+// (l'ancien bouton « Feuilleter » ouvrait le book PDF ; il ouvre désormais la grille de tous les projets)
+document.getElementById('vClose').addEventListener('click',closeViewer);
+document.getElementById('vPrev').addEventListener('click',()=>show(cur-1));
+document.getElementById('vNext').addEventListener('click',()=>show(cur+1));
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-open],[data-img]'); if(!t) return;
+  if(t.dataset.open) openViewer(BOOK,Math.max(0,BOOK.findIndex(b=>b.n===+t.dataset.open)));
+  else { const [id,i]=t.dataset.img.split(':'); openViewer(setOf(id),+i); }
+});
+window.addEventListener('keydown',e=>{
+  if(!viewer.classList.contains('open')) return;
+  if(e.key==='Escape') closeViewer();
+  if(e.key==='ArrowRight') show(cur+1);
+  if(e.key==='ArrowLeft') show(cur-1);
+});
+let tx=null;
+document.getElementById('vStage').addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+document.getElementById('vStage').addEventListener('touchend',e=>{ if(tx===null) return; const d=e.changedTouches[0].clientX-tx; if(Math.abs(d)>50) show(cur+(d<0?1:-1)); tx=null; });
+
+/* ════════════════ Animations ════════════════ */
+gsap.registerPlugin(ScrollTrigger);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if(!reduce){
+  // Couverture : les lettres de PORTFOLIO montent une à une
+  // Couverture : PORTFOLIO s'écrit lettre par lettre (dévoilement gauche → droite, léger flou qui se dissipe)
+  gsap.timeline({delay:.2})
+    .from(coverLetters,{clipPath:'inset(0 100% 0 0)',filter:'blur(10px)',opacity:0,
+                        duration:.9,ease:'power3.out',stagger:.13})
+    .from('.cover-sub > *',{y:24,opacity:0,duration:.9,ease:'power3.out',stagger:.12},'-=.5')
+    .add(()=>coverLetters.forEach(s=>s.style.clipPath=''));
+  // la texture glisse lentement à l'intérieur des lettres
+  gsap.to(coverTitle,{'--shift':'-40vw',duration:24,ease:'sine.inOut',repeat:-1,yoyo:true});
+  // PORTFOLIO reste immobile : ni vague au survol, ni décalage au scroll
+
+  // Apparitions génériques
+  gsap.utils.toArray('.rv').forEach(el=>gsap.to(el,{opacity:1,y:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}}));
+
+  // Chapitres : titre qui monte, fond en parallaxe, étiquette qui se pose
+  gsap.utils.toArray('.chapter').forEach(ch=>{
+    gsap.from(ch.querySelectorAll('.ln span'),{yPercent:105,duration:1.2,ease:'power4.out',stagger:.12,scrollTrigger:{trigger:ch,start:'top 60%'}});
+    gsap.from(ch.querySelectorAll('.chap-kicker,.chap-cats'),{y:16,opacity:0,duration:.9,ease:'power3.out',stagger:.15,delay:.3,scrollTrigger:{trigger:ch,start:'top 60%'}});
+    gsap.fromTo(ch.querySelector('.bg'),{yPercent:-6,scale:1.05},{yPercent:6,scale:1.12,ease:'none',scrollTrigger:{trigger:ch,start:'top bottom',end:'bottom top',scrub:true}});
+  });
+
+  // Antidote : les trois kits tombent du haut, puis rebondissent
+  document.querySelectorAll('.kits-stage').forEach(st=>{
+    const lifts=st.querySelectorAll('.kit-lift'), shadows=st.querySelectorAll('.kit-shadow');
+    // la transition CSS du survol est coupée pendant la chute, sinon elle freine GSAP
+    gsap.set([...lifts,...shadows],{transition:'none'});
+    gsap.timeline({scrollTrigger:{trigger:st,start:'top 75%'},
+                   onComplete(){ gsap.set([...lifts,...shadows],{clearProps:'transform,opacity,transition'}); }})
+      .from(lifts,{y:()=>-innerHeight*.55,rotation:i=>[-16,8,14][i],opacity:0,duration:1.25,ease:'back.out(1.5)',stagger:.16})
+      .from(shadows,{scale:.2,opacity:0,duration:1,ease:'power3.out',stagger:.16},0.25)
+      .from(st.querySelectorAll('figcaption'),{y:14,opacity:0,duration:.8,ease:'power3.out',stagger:.12,clearProps:'transform,opacity'},'-=.6');
+  });
+
+  // Vestiges : les fragments se recomposent au scroll, et s'éparpillent au survol
+  scatter(260);
+  fragLetters.forEach(s=>gsap.set(s,{x:s._x,y:s._y,rotate:s._r,opacity:.1}));
+  gsap.to(fragLetters,{x:0,y:0,rotate:0,opacity:1,ease:'none',stagger:{each:.01,from:'random'},
+    scrollTrigger:{trigger:frag,start:'top 90%',end:'center 55%',scrub:1}});
+  frag.addEventListener('mouseenter',()=>{ scatter(46); fragLetters.forEach(s=>gsap.to(s,{x:s._x,y:s._y,rotate:s._r,duration:.5,ease:'power3.out'})); });
+  frag.addEventListener('mouseleave',()=>gsap.to(fragLetters,{x:0,y:0,rotate:0,duration:.9,ease:'elastic.out(1,.5)'}));
+
+  // Matériaux : les bandes arrivent décalées et se recomposent, puis « buggent » de temps en temps
+  mats.forEach((m,k)=>{
+    gsap.set(m.strips,{x:()=>(Math.random()-.5)*160,opacity:0});
+    gsap.to(m.strips,{x:0,opacity:1,duration:1.1,ease:'power3.out',stagger:{each:.025,from:'random'},delay:(k%6)*.08,
+      scrollTrigger:{trigger:m.el,start:'top 88%'}});
+    m.el.addEventListener('mouseenter',()=>{ m.hover=true;
+      m.strips.forEach((s,i)=>gsap.to(s,{x:(Math.random()-.5)*(40+Math.abs(i-STRIPS/2)*4),opacity:.35+Math.random()*.65,duration:.45,ease:'power3.out'})); });
+    m.el.addEventListener('mouseleave',()=>{ m.hover=false;
+      gsap.to(m.strips,{x:0,opacity:1,duration:1,ease:'elastic.out(1,.45)',stagger:{each:.012,from:'center'}}); });
+  });
+  let matsVisible=false;
+  ScrollTrigger.create({trigger:'#matsGrid',start:'top bottom',end:'bottom top',onToggle:s=>matsVisible=s.isActive});
+  setInterval(()=>{
+    if(!matsVisible || document.hidden) return;
+    const m=mats[Math.floor(Math.random()*mats.length)]; if(m.hover) return;
+    const picks=m.strips.filter(()=>Math.random()<.22);
+    gsap.timeline()
+      .to(picks,{x:()=>(Math.random()-.5)*36,opacity:()=>.3+Math.random()*.5,duration:.06,ease:'none'})
+      .to(picks,{x:()=>(Math.random()-.5)*14,duration:.06,ease:'none'})
+      .to(picks,{x:0,opacity:1,duration:.12,ease:'power2.out'});
+  },650);
+} else {
+  document.querySelectorAll('.rv').forEach(el=>{el.style.opacity=1;el.style.transform='none';});
+}
+
+// Carrousels de pages : défilement libre (glisser, trackpad, flèches) — la page continue de défiler normalement
+document.querySelectorAll('.reel').forEach(reel=>{
+  const track=reel.querySelector('.track'), bar=reel.querySelector('.progress i');
+  const pages=[...track.children];
+  const update=()=>{
+    const max=track.scrollWidth-track.clientWidth, p=max>0?track.scrollLeft/max:1;
+    bar.style.transform=`scaleX(${Math.max(.04,p)})`;
+    reel.querySelector('.r-prev').disabled = track.scrollLeft<4;
+    reel.querySelector('.r-next').disabled = track.scrollLeft>max-4;
+  };
+  const step=dir=>{ const w=pages[0].getBoundingClientRect().width+parseFloat(getComputedStyle(track).columnGap||0); track.scrollBy({left:dir*w,behavior:'smooth'}); };
+  reel.querySelector('.r-prev').addEventListener('click',()=>step(-1));
+  reel.querySelector('.r-next').addEventListener('click',()=>step(1));
+  track.addEventListener('scroll',update,{passive:true});
+  addEventListener('resize',update);
+  // glisser à la souris ; un vrai glissé n'ouvre pas la page en grand
+  let down=false,sx=0,sl=0,moved=false;
+  track.addEventListener('pointerdown',e=>{ if(e.pointerType!=='mouse') return; down=true;moved=false;sx=e.clientX;sl=track.scrollLeft; });
+  addEventListener('pointermove',e=>{ if(!down) return; const dx=e.clientX-sx; if(!moved && Math.abs(dx)>5){ moved=true; track.classList.add('dragging'); } if(moved) track.scrollLeft=sl-dx; });
+  addEventListener('pointerup',()=>{ if(!down) return; down=false; track.classList.remove('dragging'); });
+  track.addEventListener('click',e=>{ if(moved){ e.stopPropagation(); e.preventDefault(); moved=false; } },true);
+  update();
+});
+window.addEventListener('load',()=>ScrollTrigger.refresh());
+document.fonts && document.fonts.ready.then(()=>ScrollTrigger.refresh());
+</script>
+</body>
+</html>
