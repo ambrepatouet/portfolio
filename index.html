@@ -365,7 +365,7 @@
   .tear{position:relative;aspect-ratio:1080/1350;height:min(70vh,640px);width:auto;max-width:100%;margin:0 auto;user-select:none;-webkit-user-select:none;
         scale:1.06;rotate:3deg;animation:posterFloat 7s ease-in-out infinite}
   @keyframes posterFloat{0%,100%{rotate:3deg;translate:0 0}50%{rotate:4deg;translate:0 -8px}}
-  .tear > *{position:absolute;inset:0;background:url('assets/sfm/affiche-languettes.png') center/100% 100% no-repeat}
+  .tear > *{position:absolute;inset:0;background:url('assets/sfm/affiche-languettes.webp') center/100% 100% no-repeat}
   /* les languettes se balancent comme au vent (propriété « rotate », indépendante des animations d'arrachage) */
   .tear .tab{cursor:pointer;will-change:transform;transition:transform .35s cubic-bezier(.22,1,.36,1),filter .35s;
              animation:tabSway 3.2s ease-in-out infinite}
@@ -1350,10 +1350,10 @@ PROJECTS.forEach(p=>{
             <img class="kw-ui" src="${p.insta.ui}" alt="" aria-hidden="true">
             ${kwStatus('16:36')}
             <div class="kw-band"><div class="kw-track">${p.insta.slides.map(([src,top],k)=>`
-              <span class="kw-slide"><img src="${src}" style="top:${(-top/1150*100).toFixed(3)}%" alt="${p.name} — carrousel Instagram, visuel ${k+1} sur ${p.insta.slides.length}" loading="eager" decoding="async" draggable="false"></span>`).join('')}
+              <span class="kw-slide"><img src="${src}" style="top:${(-top/1150*100).toFixed(3)}%" alt="${p.name} — carrousel Instagram, visuel ${k+1} sur ${p.insta.slides.length}" loading="lazy" decoding="async" draggable="false"></span>`).join('')}
             </div></div>
             <span class="kw-dots" aria-hidden="true">${p.insta.slides.map((_,k)=>`<i class="${k?'':'on'}"></i>`).join('')}</span>`)}${p.gifPhone ? kwPhone('kw-gifphone', `
-            <img class="kw-gif" src="${p.gifPhone}" width="300" height="600" alt="${p.name} — bannière animée 300 × 600" loading="eager" decoding="async">`) : ''}
+            <img class="kw-gif" src="${p.gifPhone}" width="300" height="600" alt="${p.name} — bannière animée 300 × 600" loading="lazy" decoding="async">`) : ''}
       </div>` : '';
 
   main.appendChild(h(`<article id="${p.id}" data-project="${p.n}">
@@ -1391,7 +1391,7 @@ PROJECTS.forEach(p=>{
           <button class="phone" type="button" data-img="${p.id}:${base}" data-base="${base}" aria-label="Agrandir la capture ${a.name} affichée">
             <span class="ph-btn ph-action" aria-hidden="true"></span><span class="ph-btn ph-vol1" aria-hidden="true"></span><span class="ph-btn ph-vol2" aria-hidden="true"></span><span class="ph-btn ph-power" aria-hidden="true"></span>
             <span class="ph-screen">
-              <span class="ph-slides">${a.screens.map((s,k)=>`<img class="ph-full" src="${s}" alt="${a.name} — capture App Store ${k+1}" loading="eager" decoding="async" draggable="false">`).join('')}</span>
+              <span class="ph-slides">${a.screens.map((s,k)=>`<img class="ph-full" src="${s}" alt="${a.name} — capture App Store ${k+1}" loading="lazy" decoding="async" draggable="false">`).join('')}</span>
               <span class="ph-island" aria-hidden="true"></span>
               <span class="ph-bar" aria-hidden="true"></span>
               <span class="ph-glass" aria-hidden="true"></span>
@@ -1405,7 +1405,7 @@ PROJECTS.forEach(p=>{
         <button class="phone" type="button" data-img="${p.id}:${i}" aria-label="Agrandir la capture ${i+1}">
           <span class="ph-btn ph-action" aria-hidden="true"></span><span class="ph-btn ph-vol1" aria-hidden="true"></span><span class="ph-btn ph-vol2" aria-hidden="true"></span><span class="ph-btn ph-power" aria-hidden="true"></span>
           <span class="ph-screen">
-            <span class="ph-slides">${p.screens.map((s,k)=>`<img class="ph-full" src="${s}" alt="${p.name} — capture App Store ${k+1}" loading="eager" decoding="async" draggable="false">`).join('')}</span>
+            <span class="ph-slides">${p.screens.map((s,k)=>`<img class="ph-full" src="${s}" alt="${p.name} — capture App Store ${k+1}" loading="lazy" decoding="async" draggable="false">`).join('')}</span>
             <span class="ph-island" aria-hidden="true"></span>
             <span class="ph-bar" aria-hidden="true"></span>
             <span class="ph-glass" aria-hidden="true"></span>
@@ -1459,8 +1459,8 @@ PROJECTS.forEach(p=>{
             <span class="fb-shadow l" aria-hidden="true"></span><span class="fb-shadow r" aria-hidden="true"></span>
             <span class="fb-stack l" aria-hidden="true"></span><span class="fb-stack r" aria-hidden="true"></span>${Array.from({length:Math.ceil(p.flip.length/2)},(_,s)=>`
             <div class="fb-sheet">
-              <div class="fb-face front" style="background-image:url('${p.flip[2*s]}')"></div>
-              <div class="fb-face back"${p.flip[2*s+1]?` style="background-image:url('${p.flip[2*s+1]}')"`:''}></div>
+              <div class="fb-face front" data-bg="${p.flip[2*s]}"></div>
+              <div class="fb-face back"${p.flip[2*s+1]?` data-bg="${p.flip[2*s+1]}"`:''}></div>
             </div>`).join('')}
           </div>
         </div>
@@ -1533,7 +1533,7 @@ PROJECTS.forEach(p=>{
           <span class="ph-btn ph-action" aria-hidden="true"></span><span class="ph-btn ph-vol1" aria-hidden="true"></span><span class="ph-btn ph-vol2" aria-hidden="true"></span><span class="ph-btn ph-power" aria-hidden="true"></span>
           <span class="ph-screen">
             <span class="pv-stills" aria-hidden="true">${(p.phoneVideo.stills||[p.phoneVideo.poster]).map((s,k)=>`<img src="${s}" alt=""${k?'':' class="on"'}>`).join('')}</span>
-            <video class="ph-full pv-video" src="${p.phoneVideo.src}" poster="${p.phoneVideo.poster}" autoplay muted loop playsinline preload="auto" data-always="1"></video>
+            <video class="ph-full pv-video" data-src="${p.phoneVideo.src}" poster="${p.phoneVideo.poster}" muted loop playsinline preload="none" data-always="1"></video>
             <span class="ph-island" aria-hidden="true"></span>
             <span class="ph-bar" aria-hidden="true"></span>
             <span class="ph-glass" aria-hidden="true"></span>
@@ -1566,17 +1566,21 @@ PROJECTS.forEach(p=>{
       <div class="progress"><i></i></div>
       <div class="track">${p.images ? p.images.map(([src,w,hh],k)=>(p.reelSkip||[]).includes(k) ? '' : `
         <button class="page free" style="aspect-ratio:${w}/${hh}" data-img="${p.id}:${k}" aria-label="${p.name}, visuel ${k+1} — agrandir">
-          <img src="${src}" alt="${p.name} — visuel ${k+1}" loading="${k<3?'eager':'lazy'}"></button>`).join('')
+          <img src="${sized(src,'md')}" alt="${p.name} — visuel ${k+1}" loading="lazy" decoding="async"></button>`).join('')
         : p.pages.map((n,k)=> typeof n==='object' ? (([src,w,hh])=>`
         <button class="page free" style="aspect-ratio:${w}/${hh}" data-img="${p.id}:${n.photo}" aria-label="${p.name}, visuel — agrandir">
-          <img src="${src}" alt="${p.name} — visuel" loading="lazy"></button>`)(p.photos[n.photo]) : `
+          <img src="${sized(src,'md')}" alt="${p.name} — visuel" loading="lazy" decoding="async"></button>`)(p.photos[n.photo]) : `
         <button class="page" data-open="${n}" aria-label="${p.name}, page ${n} — agrandir">
-          <img src="${pg(n)}" alt="${p.name} — page ${n}" loading="${k<3?'eager':'lazy'}">
+          <img src="${sized(pg(n),'md')}" alt="${p.name} — page ${n}" loading="lazy" decoding="async">
           <span class="no meta">Page ${String(n).padStart(2,'0')}</span></button>`).join('')}
       </div>
     </section>`}
   </article>`));
 });
+
+// chargement progressif : les images d'un projet se chargent quand on s'en approche (ouverture du site plus rapide)
+document.querySelectorAll('#projects article').forEach(art=>new IntersectionObserver((es,o)=>{ if(es[0].isIntersecting){ o.disconnect();
+  art.querySelectorAll('img[loading="lazy"]').forEach(im=>im.loading='eager'); } },{rootMargin:'1200px 0px'}).observe(art));
 
 // Titre fragmenté (Vestiges Volés)
 // le vrai logo (typographie découpée) est coupé en fragments qui se recomposent
@@ -1611,7 +1615,7 @@ document.querySelectorAll('.phone').forEach(ph=>{
 document.querySelectorAll('.tv-wrap, .phones.pv').forEach(w=>{
   const v=w.querySelector('video'), btn=w.querySelector('.tv-sound');
   // lecture automatique sans clic : la vidéo doit être muette (exigence de Safari/Chrome) et relancée dès qu'elle est prête
-  v.muted=true; v.defaultMuted=true; v.playsInline=true; v.setAttribute('autoplay','');
+  v.muted=true; v.defaultMuted=true; v.playsInline=true;
   // data-always : la vidéo de l'iPhone tourne en permanence, chargée dès l'ouverture, même hors de l'écran
   const always=v.dataset.always==='1';
   let visible=always;
@@ -1622,8 +1626,10 @@ document.querySelectorAll('.tv-wrap, .phones.pv').forEach(w=>{
     setInterval(()=>{ if(v.classList.contains('live')||stills.length<2) return; stills[si].classList.remove('on'); si=(si+1)%stills.length; stills[si].classList.add('on'); },2200);
     v.addEventListener('timeupdate',()=>{ if(v.currentTime>0.05 && !v.paused) v.classList.add('live'); });
     v.addEventListener('pause',()=>v.classList.remove('live'));
-    ['loadeddata','canplay','pause'].forEach(e=>v.addEventListener(e,()=>{ if(v.paused) v.play().catch(()=>{}); })); go();
-    ['scroll','pointerdown','touchstart','keydown'].forEach(e=>addEventListener(e,()=>{ if(v.paused) go(); },{passive:true}));
+    ['loadeddata','canplay','pause'].forEach(e=>v.addEventListener(e,()=>{ if(v.paused && v.src) v.play().catch(()=>{}); }));
+    // la vidéo n'est téléchargée qu'à l'approche du projet (ouverture du site plus rapide)
+    new IntersectionObserver((es,o)=>{ if(es[0].isIntersecting){ o.disconnect(); v.src=v.dataset.src; v.load(); go(); } },{rootMargin:'800px 0px'}).observe(w);
+    ['scroll','pointerdown','touchstart','keydown'].forEach(e=>addEventListener(e,()=>{ if(v.paused && v.src) go(); },{passive:true}));
     btn.addEventListener('click',()=>{ v.muted=!v.muted; btn.setAttribute('aria-pressed',!v.muted); go(); });
     return; }
   ['loadeddata','canplay'].forEach(e=>v.addEventListener(e,go));
@@ -1742,6 +1748,7 @@ document.querySelectorAll('.fb-scene[data-pages]').forEach(scene=>{
 });
 
 function initCssBook(fb){
+  fb.querySelectorAll('[data-bg]').forEach(f=>f.style.backgroundImage=`url('${f.dataset.bg}')`);
   const sheets=[...fb.querySelectorAll('.fb-sheet')], n=sheets.length;
   // proportions réelles des pages, lues sur la couverture
   const url=sheets[0].querySelector('.front').style.backgroundImage.slice(5,-2), probe=new Image();
